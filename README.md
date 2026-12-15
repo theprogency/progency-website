@@ -6,22 +6,50 @@ No build step, no dependencies, no framework.
 
 ## Run it
 
-Open `index.html` in a browser, or serve the folder:
+Open `public/index.html` in a browser, or serve the folder:
 
 ```bash
-python3 -m http.server 8000
+cd public && python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
+
+## Deploy
+
+Hosted on Cloudflare Workers as static assets. There is no build step —
+the site is one HTML file plus images.
+
+```bash
+npm install -g wrangler   # once
+wrangler login            # once
+wrangler deploy
+```
+
+Useful afterwards:
+
+```bash
+wrangler dev          # local preview
+wrangler tail         # live logs
+wrangler versions list
+wrangler rollback     # revert to the previous version
+```
+
+Config lives in `wrangler.jsonc`. To serve a styled 404 for unmatched
+URLs, add `public/404.html` and uncomment `not_found_handling` there.
 
 ## Layout
 
 ```
-index.html                 the entire site — markup, styles, scripts
-assets/                    project screenshots
-assets/v/                  video posters
-assets/g/                  graphics and thumbnails
+public/                    everything served to the web
+  index.html               the entire site — markup, styles, scripts
+  assets/                  project screenshots
+  assets/v/                video posters
+  assets/g/                graphics and thumbnails
+wrangler.jsonc             Cloudflare Workers config
 progency-form-backend.gs   Google Apps Script for the project-brief form
 ```
+
+Only `public/` is uploaded when deploying. Everything outside it — this
+README, the Apps Script backend — stays off the web.
 
 ## Pages
 
@@ -42,7 +70,8 @@ Routing is hash-based and handled in `index.html`:
 
 ## Editing content
 
-The data lives in arrays near the top of the `<script>` block in `index.html`:
+The data lives in arrays near the top of the `<script>` block in
+`public/index.html`:
 
 - `STATS` — the counters on the home page
 - `VIDEOS` — video work, grouped by `edit`, `motion` and `short`
@@ -61,7 +90,7 @@ Google Sheet and sends a Discord notification and an email.
 2. Open `progency-form-backend.gs` in the Apps Script editor and fill in
    `SHEET_ID` and `DISCORD_WEBHOOK`.
 3. Deploy it as a Web App, with access set to "Anyone".
-4. Copy the `/exec` URL into `FORM_ENDPOINT` in `index.html`.
+4. Copy the `/exec` URL into `FORM_ENDPOINT` in `public/index.html`.
 
 Keep real webhook URLs and keys out of this repo — they belong in the
 Apps Script project only. The placeholders here are intentional.

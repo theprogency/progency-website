@@ -1,0 +1,17 @@
+{
+  // Cloudflare Workers — static assets only, no Worker script.
+  // Deploy with:  wrangler deploy
+  "name": "progency-website",
+  "compatibility_date": "2026-12-15",
+
+  "assets": {
+    // Everything inside ./public is served at the site root.
+    // Files outside it (README, .gitignore, the Apps Script backend)
+    // stay private — they are not uploaded.
+    "directory": "./public"
+
+    // Optional: add a public/404.html, then uncomment the line below
+    // to serve it for URLs that match no file.
+    // "not_found_handling": "404-page"
+  }
+}

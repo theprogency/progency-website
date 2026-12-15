@@ -8,3 +8,6 @@ node_modules/
 # keep real credentials out of the repo
 secrets.*
 *.local.gs
+
+# wrangler local state
+.wrangler/
