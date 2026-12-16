@@ -6,9 +6,11 @@ No build step, no dependencies, no framework.
 
 ## Run it
 
-Open `public/index.html` in a browser, or serve the folder:
+The site uses real paths, so it needs a server — opening the file directly
+will not route correctly.
 
 ```bash
+node build.mjs
 cd public && python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
@@ -39,17 +41,40 @@ URLs, add `public/404.html` and uncomment `not_found_handling` there.
 ## Layout
 
 ```
-public/                    everything served to the web
-  index.html               the entire site — markup, styles, scripts
-  assets/                  project screenshots
-  assets/v/                video posters
-  assets/g/                graphics and thumbnails
+src/app.html               THE SOURCE. One document holding every page.
+build.mjs                  generates public/ from it
+public/                    GENERATED — do not edit by hand
+  index.html               /
+  services/index.html      /services/
+  services/creative/...    /services/creative/
+  work/ graphics/ about/ contact/ ...
+  404.html  robots.txt  sitemap.xml  llms.txt
+  assets/                  images (not generated)
 wrangler.jsonc             Cloudflare Workers config
 progency-form-backend.gs   Google Apps Script for the project-brief form
 ```
 
-Only `public/` is uploaded when deploying. Everything outside it — this
-README, the Apps Script backend — stays off the web.
+Edit `src/app.html`, then run `node build.mjs`. Everything in `public/` is
+overwritten except `assets/`.
+
+Only `public/` is uploaded when deploying. Everything outside it — the source,
+this README, the Apps Script backend — stays off the web.
+
+## Why there is a build step
+
+The site used to be one file with hash routing (`#/work`). Hash fragments are
+never sent to a server, so all ten pages shared one URL, one `<title>`, one
+meta description and ten `<h1>` elements. Search engines saw a single page.
+
+`build.mjs` emits a real HTML file per route, each with its own title,
+description, canonical URL, Open Graph and Twitter tags and JSON-LD, and with
+its own section already marked active so the right content is in the HTML
+before any JavaScript runs. Navigation between pages still happens client-side
+via the History API, so it stays as fast as it was.
+
+Page metadata lives in the `PAGES` array at the top of `build.mjs`. The live
+origin is the `SITE` constant in the same file — change it there and
+canonicals, the sitemap and social tags all follow.
 
 ## Pages
 
@@ -73,7 +98,7 @@ Routing is hash-based and handled in `index.html`:
 The data lives in arrays near the top of the `<script>` block in
 `public/index.html`:
 
-- `STATS` — the counters on the home page
+- `STATS` — the counters on the home page (**placeholder figures — see below**)
 - `VIDEOS` — video work, grouped by `edit`, `motion` and `short`
 - `IT_PROJECTS` — software projects
 - `GRAPHICS` — gallery images
@@ -94,6 +119,14 @@ Google Sheet and sends a Discord notification and an email.
 
 Keep real webhook URLs and keys out of this repo — they belong in the
 Apps Script project only. The placeholders here are intentional.
+
+## Unverified figures
+
+The home page shows "50+ clients", "120+ projects" and a 4.8/5 rating from 634
+reviews. These are placeholders, not measured numbers. They are deliberately
+**excluded from the structured data** in `build.mjs` — publishing an invented
+`AggregateRating` misleads visitors and breaches search-engine guidelines.
+Replace them with real figures or remove them.
 
 ## Theming
 

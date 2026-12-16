@@ -3,8 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Progency — Creative and IT Agency</title>
-<meta name="description" content="The Progency is a creative and IT agency. Video editing, motion design and graphics — plus websites, apps, AI and automation.">
+<title>The Progency — Creative and IT Agency in India</title>
+<meta name="description" content="A creative and IT agency in one team: video editing, motion design and graphics, plus websites, apps, AI and automation. Serving businesses across India.">
+<link rel="canonical" href="https://theprogency.in/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Progency">
+<meta property="og:title" content="The Progency — Creative and IT Agency in India">
+<meta property="og:description" content="A creative and IT agency in one team: video editing, motion design and graphics, plus websites, apps, AI and automation. Serving businesses across India.">
+<meta property="og:url" content="https://theprogency.in/">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Progency — Creative and IT Agency in India">
+<meta name="twitter:description" content="A creative and IT agency in one team: video editing, motion design and graphics, plus websites, apps, AI and automation. Serving businesses across India.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://theprogency.in#org","name":"The Progency","url":"https://theprogency.in","email":"helloprogency@gmail.com","telephone":"+91-80801-12336","description":"A creative and IT agency: video editing, motion design and graphics, alongside web development, applications, AI and automation.","areaServed":{"@type":"Country","name":"India"},"availableLanguage":["en","hi"],"sameAs":["https://www.instagram.com/progency.in/"],"knowsAbout":["Video editing","Motion design","Graphic design","Web development","Application development","AI automation"]},{"@type":"WebSite","@id":"https://theprogency.in#website","url":"https://theprogency.in","name":"The Progency","publisher":{"@id":"https://theprogency.in#org"}},{"@type":"WebPage","@id":"https://theprogency.in/#page","url":"https://theprogency.in/","name":"The Progency — Creative and IT Agency in India","description":"A creative and IT agency in one team: video editing, motion design and graphics, plus websites, apps, AI and automation. Serving businesses across India.","isPartOf":{"@id":"https://theprogency.in#website"},"about":{"@id":"https://theprogency.in#org"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://theprogency.in/"}]}}]}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif/400-italic.css">
@@ -187,12 +198,29 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #bglogo{position:fixed;inset:0;z-index:0;pointer-events:none;display:grid;place-items:center;overflow:hidden}
 #bglogo svg{
   width:min(74vmin,760px);height:auto;color:var(--accent);
-  opacity:.045;will-change:transform,opacity;
+  opacity:.72;will-change:transform,opacity;
   transition:opacity .8s var(--ease);
 }
-[data-theme="light"] #bglogo svg{opacity:.05}
-#bglogo.lit svg{opacity:.085}
-[data-theme="light"] #bglogo.lit svg{opacity:.09}
+#bglogo.lit svg{opacity:.96}
+
+/* clean glass: a near-transparent body, a faint rim that catches light all
+   the way round, and one bright dash that travels the edges. */
+/* one shape, one fill — the three bars are merged into a single outline so
+   nothing shows through where they used to overlap */
+#bglogo .bl-body{fill:url(#blglass);opacity:.2}
+#bglogo .bl-ref{fill:url(#blref);opacity:.1;mix-blend-mode:screen}
+#bglogo .bl-rim{fill:none;stroke:#9fc0f0;stroke-width:.3;opacity:.13}
+#bglogo #blglows circle{mix-blend-mode:screen}
+[data-theme="light"] #bglogo .bl-ref{mix-blend-mode:multiply;opacity:.1}
+[data-theme="light"] #bglogo .bl-rim{stroke:#3f63c8;opacity:.22}
+[data-theme="light"] #bglogo #blglows circle{mix-blend-mode:multiply}
+
+
+[data-theme="light"] #bglogo svg{opacity:.6}
+[data-theme="light"] #bglogo.lit svg{opacity:.78}
+[data-theme="light"] #bglogo .bl-body{opacity:.14}
+[data-theme="light"] #bglogo .bl-rim{stroke:#3f63c8;opacity:.18}
+
 
 
 
@@ -247,6 +275,57 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
   background:linear-gradient(138deg,var(--sheen) 0%,rgba(255,255,255,.03) 15%,transparent 36%);
   transition:background .5s var(--ease);
 }
+/* a soft pool of colour low in the panel that drifts side to side, so the
+   glass looks lit from somewhere rather than flat */
+.glass > .aura{
+  position:absolute;left:-30%;right:-30%;bottom:-42%;height:92%;
+  z-index:0;pointer-events:none;border-radius:50%;
+  background:radial-gradient(58% 100% at 50% 100%,
+    rgba(138,96,255,.42) 0%,
+    rgba(84,104,255,.30) 30%,
+    rgba(61,90,254,.15) 55%,
+    rgba(61,90,254,0) 78%);
+  will-change:transform;backface-visibility:hidden;
+  animation:auraDrift 17s cubic-bezier(.45,0,.55,1) infinite;
+  animation-play-state:paused;      /* must follow the shorthand, which resets it */
+}
+/* translation only — scaling a gradient re-rasterises it every frame */
+@keyframes auraDrift{
+  0%  {transform:translate3d(-14%,0,0)}
+  50% {transform:translate3d(14%,0,0)}
+  100%{transform:translate3d(-14%,0,0)}
+}
+.cta.glass > .aura,.hero-panel.glass > .aura{height:76%;bottom:-34%}
+[data-theme="light"] .glass > .aura{
+  background:radial-gradient(58% 100% at 50% 100%,
+    rgba(124,86,240,.2) 0%,
+    rgba(61,90,254,.15) 32%,
+    rgba(61,90,254,.06) 58%,
+    rgba(61,90,254,0) 80%);
+}
+.glass.lit-aura > .aura{animation-play-state:running}
+@media (prefers-reduced-motion:reduce){ .glass > .aura{animation:none} }
+
+.phone-row{display:grid;grid-template-columns:118px 1fr;gap:10px}
+.phone-row select{min-width:0}
+@media (max-width:420px){ .phone-row{grid-template-columns:100px 1fr} }
+
+.field .err{display:none;margin-top:6px;font-size:.78rem;color:#FF8A9B;letter-spacing:.01em}
+.field.bad .err{display:block}
+.field.bad input,.field.bad select,.field.bad textarea{
+  border-color:rgba(255,120,140,.55);box-shadow:0 0 0 3px rgba(255,120,140,.1)}
+
+.form-done{text-align:center;padding:38px 22px 32px}
+.fd-tick{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 20px;
+  border-radius:50%;color:#fff;background:var(--accent);
+  box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 16%,transparent),0 14px 40px rgba(61,90,254,.45);
+  animation:fdPop .55s var(--ease) both}
+@keyframes fdPop{0%{transform:scale(.55);opacity:0}60%{transform:scale(1.07)}100%{transform:scale(1);opacity:1}}
+.form-done h3{font-size:clamp(1.25rem,2.4vw,1.6rem)}
+.form-done p{margin-top:10px;color:var(--ink-2);font-size:.95rem;max-width:40ch;
+  margin-left:auto;margin-right:auto}
+.form-done .btn{margin-top:24px}
+
 .spot{--mx:50%;--my:50%}
 .spot > *{position:relative;z-index:1}
 .spot:hover,.spot:focus-within{
@@ -454,9 +533,15 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
 .stat .n .suf{color:var(--accent-2)}
 .stat .l{margin-top:12px;color:var(--ink-2);font-size:.92rem}
 .stars{display:flex;align-items:center;gap:4px;margin-top:12px}
-.stars .st{width:15px;height:15px;color:var(--ink-4)}
-.stars .st.on{color:var(--accent-2);filter:drop-shadow(0 0 7px rgba(61,90,254,.8))}
-.stars .st.half{color:var(--accent-2);opacity:.55}
+.stars .st{width:15px;height:15px;color:var(--ink-2);opacity:.6}
+.stars .st.on{color:var(--accent-2);opacity:1;filter:drop-shadow(0 0 7px rgba(61,90,254,.8))}
+/* inside the clip a drop-shadow gets cut square and bleeds over the unfilled
+   part, so the partial star carries no glow */
+.stars .st-fill > .st.on{filter:none}
+.stars .st-part{position:relative;display:inline-flex;width:15px;height:15px;flex:none}
+.stars .st-part > .st{display:block}
+.stars .st-fill{position:absolute;inset:0;overflow:hidden;display:block;pointer-events:none}
+.stars .st-fill > .st{width:15px;height:15px;display:block}
 .stars .rev{margin-left:8px;font-size:.76rem;color:var(--ink-3);letter-spacing:.02em}
 
 /* ---------- cards ---------- */
@@ -528,6 +613,30 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
   color:#fff;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;gap:6px}
 .v-live i{width:5px;height:5px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
 .v.playing .v-live{opacity:1}
+.v-vol{position:absolute;right:10px;bottom:10px;z-index:3;display:flex;align-items:center;gap:8px;
+  padding:6px 10px 6px 7px;border-radius:999px;opacity:0;transform:translateY(6px);
+  transition:opacity .35s var(--ease),transform .35s var(--ease);
+  background:rgba(10,10,14,.55);backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  border:1px solid rgba(255,255,255,.13)}
+.v.playing:hover .v-vol,.v-vol:focus-within{opacity:1;transform:none}
+.v-sound{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;
+  color:#fff;flex:none;transition:background .25s,color .25s}
+.v-sound:hover{background:rgba(255,255,255,.14)}
+.v-sound .wv{display:none}
+.v-sound .xx{display:none;opacity:.85}
+.v-vol.on .v-sound .wv{display:block}
+.v-vol:not(.on) .v-sound .xx{display:block}
+.v-vol.on .v-sound{color:var(--accent-2)}
+.v-range{-webkit-appearance:none;appearance:none;width:74px;height:3px;border-radius:999px;
+  background:rgba(255,255,255,.22);outline:none;cursor:pointer}
+.v-vol.on .v-range{background:linear-gradient(90deg,var(--accent-2) 0 var(--p,70%),rgba(255,255,255,.22) var(--p,70%) 100%)}
+.v-range::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;
+  background:#fff;box-shadow:0 0 7px rgba(61,90,254,.8);cursor:pointer}
+.v-range::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:#fff;cursor:pointer}
+[data-theme="light"] .v-vol{background:rgba(255,255,255,.72);border-color:rgba(0,0,0,.1)}
+[data-theme="light"] .v-sound{color:#14161c}
+[data-theme="light"] .v-range{background:rgba(0,0,0,.18)}
 .v-body{padding:20px 22px 24px}
 .v-body h3{font-size:1.04rem}
 .v-body p{margin-top:9px;color:var(--ink-2);font-size:.87rem;line-height:1.6}
@@ -699,8 +808,16 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
 .slot svg{width:17px;height:17px;flex:none;color:var(--accent-2);margin-top:2px}
 
 /* split-text reveal */
-.sr{display:inline-block;overflow:hidden;vertical-align:bottom}
-.sr > span{display:inline-block;transform:translateY(105%);opacity:0;
+/* bottom-CTA headline: words fly in from scattered depths as you scroll */
+.a3{perspective:1000px;transform-style:preserve-3d}
+.a3 .w3{display:inline-block;will-change:transform,opacity;backface-visibility:hidden}
+
+/* The mask has to be taller than the line box or italic descenders (g, y, the
+   comma) and tall caps (Q) get sliced off. Padding opens the clip area; the
+   matching negative margin keeps the layout identical. */
+.sr{display:inline-block;overflow:hidden;vertical-align:bottom;
+  padding:.18em .06em .3em;margin:-.18em -.06em -.3em}
+.sr > span{display:inline-block;transform:translateY(135%);opacity:0;
   transition:transform .95s var(--ease),opacity .7s var(--ease)}
 .sr.in > span{transform:none;opacity:1}
 .mag{will-change:transform}
@@ -716,7 +833,7 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
 </head>
 <body>
 <div id="sheet" aria-hidden="true"></div>
-<div id="bglogo" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#aster"/></svg></div>
+<div id="bglogo" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><linearGradient id="blglass" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#cfe3ff" stop-opacity=".95"/><stop offset=".18" stop-color="#6ea4ff" stop-opacity=".30"/><stop offset=".46" stop-color="#1d44b8" stop-opacity=".10"/><stop offset=".74" stop-color="#2f6fe8" stop-opacity=".34"/><stop offset="1" stop-color="#d6e8ff" stop-opacity=".92"/></linearGradient><linearGradient id="blref" x1="1" y1="0" x2="0" y2=".85"><stop offset="0" stop-color="#ffffff" stop-opacity=".5"/><stop offset=".3" stop-color="#9ec6ff" stop-opacity=".07"/><stop offset=".62" stop-color="#ffffff" stop-opacity=".22"/><stop offset="1" stop-color="#6ea4ff" stop-opacity="0"/></linearGradient><radialGradient id="blcoreg"><stop offset="0" stop-color="#e6f0ff" stop-opacity=".95"/><stop offset=".35" stop-color="#9dc0ff" stop-opacity=".8"/><stop offset=".62" stop-color="#5b86ff" stop-opacity=".4"/><stop offset="1" stop-color="#3d5afe" stop-opacity="0"/></radialGradient><radialGradient id="blglowg"><stop offset="0" stop-color="#9dc0ff" stop-opacity=".62"/><stop offset=".16" stop-color="#6e9cff" stop-opacity=".48"/><stop offset=".34" stop-color="#4a7bff" stop-opacity=".3"/><stop offset=".55" stop-color="#3d5afe" stop-opacity=".15"/><stop offset=".76" stop-color="#2f49d6" stop-opacity=".05"/><stop offset="1" stop-color="#2a40c4" stop-opacity="0"/></radialGradient></defs><g transform="rotate(-8 50 50)"><path class="bl-body" d="M90.62 36.36 L77.79 24.14 L58.50 35.28 L58.50 8.00 L41.50 13.00 L41.50 35.28 L17.88 21.64 L13.71 38.86 L33.00 50.00 L9.38 63.64 L22.21 75.86 L41.50 64.72 L41.50 92.00 L58.50 87.00 L58.50 64.72 L82.12 78.36 L86.29 61.14 L67.00 50.00 Z"/><path class="bl-ref" d="M90.62 36.36 L77.79 24.14 L58.50 35.28 L58.50 8.00 L41.50 13.00 L41.50 35.28 L17.88 21.64 L13.71 38.86 L33.00 50.00 L9.38 63.64 L22.21 75.86 L41.50 64.72 L41.50 92.00 L58.50 87.00 L58.50 64.72 L82.12 78.36 L86.29 61.14 L67.00 50.00 Z"/><path class="bl-rim" d="M90.62 36.36 L77.79 24.14 L58.50 35.28 L58.50 8.00 L41.50 13.00 L41.50 35.28 L17.88 21.64 L13.71 38.86 L33.00 50.00 L9.38 63.64 L22.21 75.86 L41.50 64.72 L41.50 92.00 L58.50 87.00 L58.50 64.72 L82.12 78.36 L86.29 61.14 L67.00 50.00 Z"/><path id="blrail" d="M90.62 36.36 L77.79 24.14 L58.50 35.28 L58.50 8.00 L41.50 13.00 L41.50 35.28 L17.88 21.64 L13.71 38.86 L33.00 50.00 L9.38 63.64 L22.21 75.86 L41.50 64.72 L41.50 92.00 L58.50 87.00 L58.50 64.72 L82.12 78.36 L86.29 61.14 L67.00 50.00 Z" fill="none" stroke="none"/><g id="blglows"></g></g></svg></div>
 <div id="grid" aria-hidden="true"></div>
 <canvas id="net" aria-hidden="true"></canvas>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -752,21 +869,21 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
   <symbol id="wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.8 8.6c.3-.1.6 0 .8.3l.7 1.2c.1.3.1.6-.1.8l-.4.5c.5 1 1.3 1.8 2.3 2.3l.5-.4c.2-.2.5-.3.8-.1l1.2.7c.3.2.4.5.3.8-.2.7-.9 1.2-1.7 1.1-2.6-.3-5-2.7-5.3-5.3-.1-.8.4-1.5 1.1-1.7Z"/></symbol>
   <symbol id="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></symbol>
   <symbol id="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></symbol>
-  <symbol id="star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></symbol><symbol id="star-o" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></symbol>
   <symbol id="mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
 </svg>
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="logo" href="#/" data-link aria-label="The Progency — home">
+    <a class="logo" href="/" data-link aria-label="The Progency — home">
       <svg class="mark-glow" viewBox="0 0 100 100" style="color:var(--accent)"><use href="#aster"/></svg>
       <span class="wm">The<br>Progency</span>
     </a>
     <nav class="nav-links">
-      <a href="#/" data-link data-route="/">Home</a>
-      <a href="#/services" data-link data-route="/services">Services</a>
-      <a href="#/work" data-link data-route="/work">Work</a>
-      <a href="#/about" data-link data-route="/about">About</a>
+      <a href="/" data-link data-route="/">Home</a>
+      <a href="/services/" data-link data-route="/services">Services</a>
+      <a href="/work/" data-link data-route="/work">Work</a>
+      <a href="/about/" data-link data-route="/about">About</a>
     </nav>
     <div class="nav-cta">
       <button class="tog" id="tog" aria-label="Switch between dark and light" role="switch" aria-checked="true">
@@ -774,31 +891,31 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
         <span class="ic r"><svg><use href="#sun"/></svg></span>
         <span class="knob"><svg class="moon"><use href="#moon"/></svg><svg class="sun"><use href="#sun"/></svg></span>
       </button>
-      <a class="btn btn-primary btn-sm" href="#/contact" data-link>Start a project <svg class="arr" width="15" height="15"><use href="#arr"/></svg></a>
+      <a class="btn btn-primary btn-sm" href="/contact/" data-link>Start a project <svg class="arr" width="15" height="15"><use href="#arr"/></svg></a>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
 </header>
 
 <div class="mobile" id="mobile">
-  <a href="#/" data-link data-route="/">Home</a>
-  <a href="#/services" data-link data-route="/services">Services</a>
-  <a href="#/work" data-link data-route="/work">Work</a>
-  <a href="#/about" data-link data-route="/about">About</a>
-  <div class="m-foot"><a class="btn btn-primary" href="#/contact" data-link>Start a project <svg class="arr" width="15" height="15"><use href="#arr"/></svg></a></div>
+  <a href="/" data-link data-route="/">Home</a>
+  <a href="/services/" data-link data-route="/services">Services</a>
+  <a href="/work/" data-link data-route="/work">Work</a>
+  <a href="/about/" data-link data-route="/about">About</a>
+  <div class="m-foot"><a class="btn btn-primary" href="/contact/" data-link>Start a project <svg class="arr" width="15" height="15"><use href="#arr"/></svg></a></div>
 </div>
 
 <main class="shell" id="app">
 
 <!-- ======================= HOME ======================= -->
-<section class="page" id="p-home" data-page="/">
+<section class="page active" id="p-home" data-page="/">
   <div class="hero wrap">
     <span class="eyebrow"><span class="dot"></span> Creative &amp; IT</span>
     <h1>The creative <em>and</em> IT agency for brands that need both.</h1>
     <p class="lead">We make the video, motion and visuals that get you noticed — and build the websites, apps and AI systems that keep you running. One team, two disciplines, no handover gaps.</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="#/contact" data-link>Start a project <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
-      <a class="btn btn-ghost" href="#/work" data-link>See our work <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
+      <a class="btn btn-primary" href="/contact/" data-link>Start a project <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
+      <a class="btn btn-ghost" href="/work/" data-link>See our work <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
     </div>
     <div class="hero-meta">
       <span class="pill"><i></i> Video &amp; Motion Design</span>
@@ -814,7 +931,7 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
       <p class="muted" style="max-width:34ch;font-size:.92rem">Two sides of the studio. Choose one and you'll see only the work that belongs to it.</p>
     </div>
     <div class="doors">
-      <a class="door glass spot rv" href="#/work/creative" data-link>
+      <a class="door glass spot rv" href="/work/creative/" data-link>
         <div>
           <div class="door-top">
             <div class="door-ico"><svg width="25" height="25"><use href="#film"/></svg></div>
@@ -826,7 +943,7 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
         </div>
         <div class="door-go"><span>Explore creative work</span><span class="go-circle"><svg width="17" height="17"><use href="#arr"/></svg></span></div>
       </a>
-      <a class="door glass spot rv" href="#/work/it" data-link>
+      <a class="door glass spot rv" href="/work/it/" data-link>
         <div>
           <div class="door-top">
             <div class="door-ico"><svg width="25" height="25"><use href="#code"/></svg></div>
@@ -862,7 +979,7 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
           <li><svg><use href="#check"/></svg> Short form &amp; promos</li>
           <li><svg><use href="#check"/></svg> Thumbnails, posters &amp; social graphics</li>
         </ul>
-        <a class="btn btn-ghost" href="#/services/creative" data-link>Creative services <svg class="arr" width="15" height="15"><use href="#arr"/></svg></a>
+        <a class="btn btn-ghost" href="/services/creative/" data-link>Creative services <svg class="arr" width="15" height="15"><use href="#arr"/></svg></a>
       </div>
       <div class="sp glass spot rv">
         <div class="ico"><svg width="24" height="24"><use href="#code"/></svg></div>
@@ -874,7 +991,7 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
           <li><svg><use href="#check"/></svg> AI solutions &amp; automation</li>
           <li><svg><use href="#check"/></svg> SEO, support &amp; maintenance</li>
         </ul>
-        <a class="btn btn-ghost" href="#/services/it" data-link>IT services <svg class="arr" width="15" height="15"><use href="#arr"/></svg></a>
+        <a class="btn btn-ghost" href="/services/it/" data-link>IT services <svg class="arr" width="15" height="15"><use href="#arr"/></svg></a>
       </div>
     </div>
   </div>
@@ -905,8 +1022,8 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
       <h2 style="margin-top:16px">Ready to make something <em>worth watching?</em></h2>
       <p class="lead">Tell us what you're building. We'll tell you which side of the studio you need — or both.</p>
       <div class="btns">
-        <a class="btn btn-primary" href="#/contact" data-link>Start a project <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
-        <a class="btn btn-ghost" href="#/work" data-link>Browse the work</a>
+        <a class="btn btn-primary" href="/contact/" data-link>Start a project <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
+        <a class="btn btn-ghost" href="/work/" data-link>Browse the work</a>
       </div>
     </div>
   </div>
@@ -915,14 +1032,14 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
 <!-- ======================= SERVICES (hub) ======================= -->
 <section class="page" id="p-services" data-page="/services">
   <div class="phero wrap">
-    <a class="crumb" href="#/" data-link><svg><use href="#arr-l"/></svg> Back to home</a>
+    <a class="crumb" href="/" data-link><svg><use href="#arr-l"/></svg> Back to home</a>
     <span class="eyebrow"><span class="dot"></span> Services</span>
     <h1>What we <em>do.</em></h1>
     <p class="lead">Two disciplines under one roof. Pick the one you need and you'll see everything it includes.</p>
   </div>
   <div class="sec-tight wrap" style="padding-top:0">
     <div class="doors">
-      <a class="door glass spot rv" href="#/services/creative" data-link>
+      <a class="door glass spot rv" href="/services/creative/" data-link>
         <div>
           <div class="door-top"><div class="door-ico"><svg width="25" height="25"><use href="#film"/></svg></div><span class="door-num">01 / CREATIVE</span></div>
           <h3>Creative</h3>
@@ -931,7 +1048,7 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
         </div>
         <div class="door-go"><span>See creative services</span><span class="go-circle"><svg width="17" height="17"><use href="#arr"/></svg></span></div>
       </a>
-      <a class="door glass spot rv" href="#/services/it" data-link>
+      <a class="door glass spot rv" href="/services/it/" data-link>
         <div>
           <div class="door-top"><div class="door-ico"><svg width="25" height="25"><use href="#code"/></svg></div><span class="door-num">02 / IT</span></div>
           <h3>IT</h3>
@@ -947,14 +1064,14 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
 <!-- ======================= SERVICES / CREATIVE ======================= -->
 <section class="page" id="p-serv-creative" data-page="/services/creative">
   <div class="phero wrap">
-    <a class="crumb" href="#/services" data-link><svg><use href="#arr-l"/></svg> All services</a>
+    <a class="crumb" href="/services/" data-link><svg><use href="#arr-l"/></svg> All services</a>
     <div class="phero-row">
       <div>
         <span class="eyebrow"><span class="dot"></span> 01 / Creative services</span>
         <h1>Creative</h1>
         <p class="lead">Everything we make on the visual side, from a single thumbnail to a full video pipeline.</p>
       </div>
-      <a class="btn btn-primary" href="#/contact" data-link>Brief us <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
+      <a class="btn btn-primary" href="/contact/" data-link>Brief us <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
     </div>
   </div>
   <div class="sec-tight wrap" style="padding-top:0">
@@ -979,8 +1096,8 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
         <ul><li>Colour grade</li><li>Sound design</li><li>AI b-roll</li><li>Finishing</li></ul></div>
     </div>
     <div style="display:flex;gap:13px;flex-wrap:wrap;margin-top:34px">
-      <a class="btn btn-primary" href="#/work/creative" data-link>See creative work <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
-      <a class="btn btn-ghost" href="#/services/it" data-link>IT services instead</a>
+      <a class="btn btn-primary" href="/work/creative/" data-link>See creative work <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
+      <a class="btn btn-ghost" href="/services/it/" data-link>IT services instead</a>
     </div>
   </div>
 </section>
@@ -988,14 +1105,14 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
 <!-- ======================= SERVICES / IT ======================= -->
 <section class="page" id="p-serv-it" data-page="/services/it">
   <div class="phero wrap">
-    <a class="crumb" href="#/services" data-link><svg><use href="#arr-l"/></svg> All services</a>
+    <a class="crumb" href="/services/" data-link><svg><use href="#arr-l"/></svg> All services</a>
     <div class="phero-row">
       <div>
         <span class="eyebrow"><span class="dot"></span> 02 / IT services</span>
         <h1>IT</h1>
         <p class="lead">Everything we build on the technical side, scoped tightly so it ships instead of sprawling.</p>
       </div>
-      <a class="btn btn-primary" href="#/contact" data-link>Scope a build <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
+      <a class="btn btn-primary" href="/contact/" data-link>Scope a build <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
     </div>
   </div>
   <div class="sec-tight wrap" style="padding-top:0">
@@ -1020,8 +1137,8 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
         <ul><li>Automation</li><li>Hosting</li><li>Backups</li><li>Retainers</li></ul></div>
     </div>
     <div style="display:flex;gap:13px;flex-wrap:wrap;margin-top:34px">
-      <a class="btn btn-primary" href="#/work/it" data-link>See IT work <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
-      <a class="btn btn-ghost" href="#/services/creative" data-link>Creative services instead</a>
+      <a class="btn btn-primary" href="/work/it/" data-link>See IT work <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
+      <a class="btn btn-ghost" href="/services/creative/" data-link>Creative services instead</a>
     </div>
   </div>
 </section>
@@ -1029,14 +1146,14 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
 <!-- ======================= WORK (hub) ======================= -->
 <section class="page" id="p-work" data-page="/work">
   <div class="phero wrap">
-    <a class="crumb" href="#/" data-link><svg><use href="#arr-l"/></svg> Back to home</a>
+    <a class="crumb" href="/" data-link><svg><use href="#arr-l"/></svg> Back to home</a>
     <span class="eyebrow"><span class="dot"></span> Portfolio</span>
     <h1>Our <em>work.</em></h1>
     <p class="lead">Pick a side and you'll see everything we've shipped in it.</p>
   </div>
   <div class="sec-tight wrap" style="padding-top:0">
     <div class="doors">
-      <a class="door glass spot rv" href="#/work/creative" data-link>
+      <a class="door glass spot rv" href="/work/creative/" data-link>
         <div>
           <div class="door-top"><div class="door-ico"><svg width="25" height="25"><use href="#film"/></svg></div><span class="door-num">01 / CREATIVE</span></div>
           <h3>Creative</h3>
@@ -1045,7 +1162,7 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
         </div>
         <div class="door-go"><span>View creative work</span><span class="go-circle"><svg width="17" height="17"><use href="#arr"/></svg></span></div>
       </a>
-      <a class="door glass spot rv" href="#/work/it" data-link>
+      <a class="door glass spot rv" href="/work/it/" data-link>
         <div>
           <div class="door-top"><div class="door-ico"><svg width="25" height="25"><use href="#code"/></svg></div><span class="door-num">02 / IT</span></div>
           <h3>IT</h3>
@@ -1061,14 +1178,14 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
 <!-- ======================= WORK / CREATIVE ======================= -->
 <section class="page" id="p-work-creative" data-page="/work/creative">
   <div class="phero wrap">
-    <a class="crumb" href="#/work" data-link><svg><use href="#arr-l"/></svg> All work</a>
+    <a class="crumb" href="/work/" data-link><svg><use href="#arr-l"/></svg> All work</a>
     <div class="phero-row">
       <div>
         <span class="eyebrow"><span class="dot"></span> 01 / Creative work</span>
         <h1>Creative</h1>
         <p class="lead">Everything plays right here. Hover or scroll to a video and it starts, muted.</p>
       </div>
-      <a class="btn btn-primary" href="#/contact" data-link>Brief us on a video <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
+      <a class="btn btn-primary" href="/contact/" data-link>Brief us on a video <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
     </div>
   </div>
   <div class="sec-tight wrap" style="padding-top:clamp(14px,2vw,26px)">
@@ -1088,15 +1205,15 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
   </div>
   <div class="sec-tight wrap">
     <div class="sec-head rv"><div class="t"><span class="eyebrow">04</span><h2>Graphics &amp; <em>Thumbnails</em></h2></div>
-      <a class="link-arrow" href="#/graphics" data-link>Open the full gallery <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a></div>
+      <a class="link-arrow" href="/graphics/" data-link>Open the full gallery <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a></div>
     <div class="strip rv" id="gal-strip"></div>
   </div>
   <div class="sec-tight wrap">
     <div class="cta glass spot rv">
       <h2>Got footage sitting in a folder?</h2>
       <p class="lead">Send it over with a rough idea of what you want it to do. You'll get a plan and a quote back.</p>
-      <div class="btns"><a class="btn btn-primary" href="#/contact" data-link>Start a creative project <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
-      <a class="btn btn-ghost" href="#/work/it" data-link>Looking for IT instead?</a></div>
+      <div class="btns"><a class="btn btn-primary" href="/contact/" data-link>Start a creative project <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
+      <a class="btn btn-ghost" href="/work/it/" data-link>Looking for IT instead?</a></div>
     </div>
   </div>
 </section>
@@ -1104,14 +1221,14 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
 <!-- ======================= WORK / IT ======================= -->
 <section class="page" id="p-work-it" data-page="/work/it">
   <div class="phero wrap">
-    <a class="crumb" href="#/work" data-link><svg><use href="#arr-l"/></svg> All work</a>
+    <a class="crumb" href="/work/" data-link><svg><use href="#arr-l"/></svg> All work</a>
     <div class="phero-row">
       <div>
         <span class="eyebrow"><span class="dot"></span> 02 / IT work</span>
         <h1>IT</h1>
         <p class="lead">Live sites and shipped software. Every card opens the real thing.</p>
       </div>
-      <a class="btn btn-primary" href="#/contact" data-link>Scope a build <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
+      <a class="btn btn-primary" href="/contact/" data-link>Scope a build <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
     </div>
   </div>
   <div class="sec-tight wrap" style="padding-top:clamp(14px,2vw,26px)">
@@ -1130,8 +1247,8 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
     <div class="cta glass spot rv">
       <h2>Got a build in mind?</h2>
       <p class="lead">Describe it in a paragraph. You'll get back a scope, a timeline and a number.</p>
-      <div class="btns"><a class="btn btn-primary" href="#/contact" data-link>Scope an IT project <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
-      <a class="btn btn-ghost" href="#/work/creative" data-link>Looking for Creative instead?</a></div>
+      <div class="btns"><a class="btn btn-primary" href="/contact/" data-link>Scope an IT project <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
+      <a class="btn btn-ghost" href="/work/creative/" data-link>Looking for Creative instead?</a></div>
     </div>
   </div>
 </section>
@@ -1139,14 +1256,14 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
 <!-- ======================= GRAPHICS ======================= -->
 <section class="page" id="p-graphics" data-page="/graphics">
   <div class="phero wrap">
-    <a class="crumb" href="#/work/creative" data-link><svg><use href="#arr-l"/></svg> Back to Creative</a>
+    <a class="crumb" href="/work/creative/" data-link><svg><use href="#arr-l"/></svg> Back to Creative</a>
     <div class="phero-row">
       <div>
         <span class="eyebrow"><span class="dot"></span> Creative / Graphics</span>
         <h1>Graphics &amp;<br><em>Thumbnails</em></h1>
         <p class="lead">Click any piece to open it full size and step through the set.</p>
       </div>
-      <a class="btn btn-primary" href="#/contact" data-link>Need graphics? <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
+      <a class="btn btn-primary" href="/contact/" data-link>Need graphics? <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
     </div>
   </div>
   <div class="sec-tight wrap" style="padding-top:clamp(18px,3vw,32px)"><div class="gal" id="gallery"></div></div>
@@ -1154,7 +1271,7 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
     <div class="cta glass spot rv">
       <h2>Want a set like this for your channel?</h2>
       <p class="lead">Thumbnails, covers and templates, built to one system.</p>
-      <div class="btns"><a class="btn btn-primary" href="#/contact" data-link>Start a project <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a></div>
+      <div class="btns"><a class="btn btn-primary" href="/contact/" data-link>Start a project <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a></div>
     </div>
   </div>
 </section>
@@ -1162,7 +1279,7 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
 <!-- ======================= ABOUT ======================= -->
 <section class="page" id="p-about" data-page="/about">
   <div class="phero wrap">
-    <a class="crumb" href="#/" data-link><svg><use href="#arr-l"/></svg> Back to home</a>
+    <a class="crumb" href="/" data-link><svg><use href="#arr-l"/></svg> Back to home</a>
     <span class="eyebrow"><span class="dot"></span> About</span>
     <h1>One studio,<br><em>two disciplines.</em></h1>
     <p class="lead">Progency started because brands kept hiring one team to make the video and a different one to build the site — then spent months translating between them. We do both, so nothing gets lost in the handover.</p>
@@ -1196,7 +1313,7 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
   <div class="sec-tight wrap">
     <div class="cta glass spot rv">
       <h2>Want to work with us?</h2>
-      <div class="btns"><a class="btn btn-primary" href="#/contact" data-link>Start a project <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a></div>
+      <div class="btns"><a class="btn btn-primary" href="/contact/" data-link>Start a project <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a></div>
     </div>
   </div>
 </section>
@@ -1204,7 +1321,7 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
 <!-- ======================= CONTACT ======================= -->
 <section class="page" id="p-contact" data-page="/contact">
   <div class="phero wrap">
-    <a class="crumb" href="#/" data-link><svg><use href="#arr-l"/></svg> Back to home</a>
+    <a class="crumb" href="/" data-link><svg><use href="#arr-l"/></svg> Back to home</a>
     <span class="eyebrow"><span class="dot"></span> Start a project</span>
     <h1>Let's <em>talk.</em></h1>
     <p class="lead">Fill this in and it lands straight in our inbox. Tell us which side you need — Creative, IT, or both.</p>
@@ -1217,13 +1334,20 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
         <form class="form" id="brief" style="margin-top:24px" novalidate>
           <div class="frow">
             <div class="field"><label for="f-name">Name</label>
-              <input id="f-name" name="name" type="text" required placeholder="Your name"></div>
+              <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="Your name">
+              <span class="err" data-for="name"></span></div>
             <div class="field"><label for="f-email">Email</label>
-              <input id="f-email" name="email" type="email" required placeholder="you@company.com"></div>
+              <input id="f-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com">
+              <span class="err" data-for="email"></span></div>
           </div>
           <div class="frow">
             <div class="field"><label for="f-phone">Contact number</label>
-              <input id="f-phone" name="phone" type="tel" placeholder="+91 00000 00000"></div>
+              <div class="phone-row">
+                <select id="f-cc" name="cc" aria-label="Country code"><option value="+91" selected>+91 India</option><option value="+971">+971 UAE</option><option value="+966">+966 Saudi Arabia</option><option value="+974">+974 Qatar</option><option value="+968">+968 Oman</option><option value="+965">+965 Kuwait</option><option value="+973">+973 Bahrain</option><option value="+1">+1 USA / Canada</option><option value="+44">+44 UK</option><option value="+61">+61 Australia</option><option value="+64">+64 New Zealand</option><option value="+65">+65 Singapore</option><option value="+60">+60 Malaysia</option><option value="+977">+977 Nepal</option><option value="+94">+94 Sri Lanka</option><option value="+880">+880 Bangladesh</option><option value="+49">+49 Germany</option><option value="+33">+33 France</option><option value="+31">+31 Netherlands</option><option value="+41">+41 Switzerland</option><option value="+46">+46 Sweden</option><option value="+353">+353 Ireland</option><option value="+39">+39 Italy</option><option value="+34">+34 Spain</option><option value="+27">+27 South Africa</option><option value="+81">+81 Japan</option><option value="+86">+86 China</option><option value="+55">+55 Brazil</option></select>
+                <input id="f-phone" name="phone" type="tel" required inputmode="numeric" maxlength="14"
+                       autocomplete="tel-national" placeholder="10-digit mobile number">
+              </div>
+              <span class="err" data-for="phone"></span></div>
             <div class="field"><label for="f-field">Field</label>
               <select id="f-field" name="field">
                 <option value="Creative">Creative</option>
@@ -1232,12 +1356,23 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
               </select></div>
           </div>
           <div class="field"><label for="f-req">Requirements</label>
-            <input id="f-req" name="requirements" type="text" placeholder="e.g. 8 reels a month, or a 5-page website"></div>
+            <input id="f-req" name="requirements" type="text" required
+                   placeholder="e.g. 8 reels a month, or a 5-page website">
+            <span class="err" data-for="requirements"></span></div>
           <div class="field"><label for="f-msg">Message</label>
             <textarea id="f-msg" name="message" placeholder="Anything you want to let us know or tell in short"></textarea></div>
           <button class="btn btn-primary" type="submit">Send brief <svg class="arr" width="16" height="16"><use href="#arr"/></svg></button>
           <p class="form-note" id="f-note">We reply within one working day.</p>
         </form>
+        <div class="form-done" id="f-done" hidden>
+          <span class="fd-tick" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+                 stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12.5 10 18.5 20 6.5"/></svg></span>
+          <h3>Your brief has been submitted</h3>
+          <p>Thanks for reaching out. Our team will contact you as soon as possible.</p>
+          <button class="btn btn-ghost" type="button" id="f-again">Send another brief</button>
+        </div>
       </div>
       <div class="sp glass spot rv">
         <h3>Or reach us directly</h3>
@@ -1251,7 +1386,7 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
             <svg><use href="#ig"/></svg> @progency.in <span class="lbl">Instagram</span></a>
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
-          <a class="btn btn-ghost" href="#/work" data-link>See the work first</a>
+          <a class="btn btn-ghost" href="/work/" data-link>See the work first</a>
         </div>
       </div>
     </div>
@@ -1272,7 +1407,7 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
   <div class="wrap">
     <div class="foot-grid">
       <div class="about">
-        <a class="logo" href="#/" data-link>
+        <a class="logo" href="/" data-link>
           <svg class="mark-glow" viewBox="0 0 100 100" style="color:var(--accent)"><use href="#aster"/></svg>
           <span class="wm">The<br>Progency</span>
         </a>
@@ -1284,23 +1419,23 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
         </div>
       </div>
       <div><h4>Creative</h4><ul>
-        <li><a href="#/services/creative" data-link>Video Editing</a></li>
-        <li><a href="#/services/creative" data-link>Motion Design</a></li>
-        <li><a href="#/services/creative" data-link>Short Form</a></li>
-        <li><a href="#/graphics" data-link>Graphics Gallery</a></li>
+        <li><a href="/services/creative/" data-link>Video Editing</a></li>
+        <li><a href="/services/creative/" data-link>Motion Design</a></li>
+        <li><a href="/services/creative/" data-link>Short Form</a></li>
+        <li><a href="/graphics/" data-link>Graphics Gallery</a></li>
       </ul></div>
       <div><h4>IT</h4><ul>
-        <li><a href="#/services/it" data-link>Web Development</a></li>
-        <li><a href="#/services/it" data-link>UI / UX Design</a></li>
-        <li><a href="#/services/it" data-link>AI Solutions</a></li>
-        <li><a href="#/services/it" data-link>Automation</a></li>
+        <li><a href="/services/it/" data-link>Web Development</a></li>
+        <li><a href="/services/it/" data-link>UI / UX Design</a></li>
+        <li><a href="/services/it/" data-link>AI Solutions</a></li>
+        <li><a href="/services/it/" data-link>Automation</a></li>
       </ul></div>
       <div><h4>Studio</h4><ul>
-        <li><a href="#/" data-link>Home</a></li>
-        <li><a href="#/services" data-link>Services</a></li>
-        <li><a href="#/work" data-link>Work</a></li>
-        <li><a href="#/about" data-link>About</a></li>
-        <li><a href="#/contact" data-link>Contact</a></li>
+        <li><a href="/" data-link>Home</a></li>
+        <li><a href="/services/" data-link>Services</a></li>
+        <li><a href="/work/" data-link>Work</a></li>
+        <li><a href="/about/" data-link>About</a></li>
+        <li><a href="/contact/" data-link>Contact</a></li>
       </ul></div>
     </div>
     <div class="foot-bot">
@@ -1326,7 +1461,7 @@ var MAIL = 'helloprogency@gmail.com';
 
 /* Paste the Google Apps Script Web-App URL here (see progency-form-backend.gs).
    Leave it empty and the form falls back to opening the visitor's mail app. */
-var FORM_ENDPOINT = '';
+var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxUf-1WuDnIh-88zbbmFhQg-Y4KI_XQ3LML9P6in0BNEoTKCGvokpLL8lMYqdGxsiAaeQ/exec';
 
 /* ============================================================
    CONTENT
@@ -1374,6 +1509,7 @@ var IT_PROJECTS = [
 ];
 
 var GRAPHICS = [
+  {title:'Clarity',            kind:'Social',      img:'assets/case-study.jpg'},
   {title:'A Club Businessman', kind:'Thumbnail',   img:'assets/g/businessman.jpg'},
   {title:'Hallow Face',        kind:'Thumbnail',   img:'assets/g/hallowface.jpg'},
   {title:'IVO',                kind:'Poster',      img:'assets/g/ivo.jpg'},
@@ -1383,7 +1519,6 @@ var GRAPHICS = [
   {title:'Montage',            kind:'Thumbnail',   img:'assets/g/montage.jpg'},
   {title:'Fall In Love',       kind:'Poster',      img:'assets/g/fallinlove.jpg'},
   {title:'Art of Whiffing p2', kind:'Thumbnail',   img:'assets/g/whiffing.jpg'},
-  {title:'Clarity Case Study', kind:'Social',      img:'assets/case-study.jpg'},
   {title:'YouTuber Banner',    kind:'Channel art', img:'assets/g/banner.jpg'}
 ];
 
@@ -1409,6 +1544,8 @@ var FAQS = [
    HELPERS + RENDER
    ============================================================ */
 var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var A3 = [];   /* bottom-CTA headlines currently being scrubbed */
+var CREW = [], CREW_N = 5, crewRoll = 0;   /* the few dots that lean toward the pointer */
 var $  = function(s,r){return (r||document).querySelector(s)};
 var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){
@@ -1417,7 +1554,16 @@ var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){
 /* ---- videos ---- */
 function videoCard(v){
   return '<figure class="v glass spot rv" data-yt="'+esc(v.yt)+'">'+
-    '<div class="v-frame"><span class="v-live"><i></i> Playing muted</span>'+
+    '<div class="v-frame"><span class="v-live"><i></i> <b>Playing muted</b></span>'+
+      '<div class="v-vol" hidden>'+
+        '<button type="button" class="v-sound" aria-label="Unmute">'+
+          '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">'+
+          '<path class="spk" d="M4 9v6h3.5L12 19V5L7.5 9H4z"/>'+
+          '<path class="wv" d="M15.5 8.5a5 5 0 0 1 0 7 1 1 0 0 0 1.4 1.4 7 7 0 0 0 0-9.8 1 1 0 1 0-1.4 1.4z"/>'+
+          '<path class="xx" d="M15.8 9.3 18 11.5l2.2-2.2 1.3 1.3L19.3 12.8 21.5 15l-1.3 1.3L18 14.1l-2.2 2.2-1.3-1.3 2.2-2.2-2.2-2.2z"/>'+
+          '</svg></button>'+
+        '<input class="v-range" type="range" min="0" max="100" value="70" aria-label="Volume">'+
+      '</div>'+
       '<img src="'+esc(v.img)+'" alt="'+esc(v.title)+'" loading="lazy">'+
       '<span class="v-play"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5 19 12 8 18.5z"/></svg></span>'+
     '</div>'+
@@ -1460,7 +1606,7 @@ var strip = $('#gal-strip');
 if(strip){
   strip.innerHTML = [0,1,3,5,6,8].map(function(i){
     var g = GRAPHICS[i];
-    return '<a href="#/graphics" data-link aria-label="'+esc(g.title)+'">'+
+    return '<a href="/graphics/" data-link aria-label="'+esc(g.title)+'">'+
       '<img src="'+esc(g.img)+'" alt="'+esc(g.title)+'" loading="lazy"></a>';
   }).join('');
 }
@@ -1480,8 +1626,17 @@ if(statsEl){
     if(s.stars){
       stars = '<div class="stars">';
       for(var i=0;i<5;i++){
-        stars += '<svg class="st'+(i < Math.floor(s.n) ? ' on' : (i < s.n ? ' half' : ''))+
-                 '" viewBox="0 0 24 24"><use href="#star"/></svg>';
+        var fill = Math.max(0, Math.min(1, s.n - i));   /* 1 = full, 0.8 = 4.8/5, 0 = empty */
+        if(fill >= 0.999){
+          stars += '<svg class="st on" viewBox="0 0 24 24"><use href="#star"/></svg>';
+        } else if(fill <= 0.001){
+          stars += '<svg class="st" viewBox="0 0 24 24"><use href="#star-o"/></svg>';
+        } else {
+          /* outline star with a solid one clipped over the first `fill` of its width */
+          stars += '<span class="st-part"><svg class="st" viewBox="0 0 24 24"><use href="#star-o"/></svg>'+
+                   '<span class="st-fill" style="width:'+(fill*100).toFixed(1)+'%">'+
+                   '<svg class="st on" viewBox="0 0 24 24"><use href="#star"/></svg></span></span>';
+        }
       }
       stars += '<span class="rev">'+s.reviews+' reviews</span></div>';
     }
@@ -1522,17 +1677,59 @@ function startVid(card){
   var id = card.getAttribute('data-yt');
   var f = document.createElement('iframe');
   f.src = 'https://www.youtube.com/embed/'+id+'?autoplay=1&mute=1&loop=1&playlist='+id+
-          '&controls=0&modestbranding=1&rel=0&playsinline=1&disablekb=1';
+          '&controls=0&modestbranding=1&rel=0&playsinline=1&disablekb=1'+
+          '&enablejsapi=1'+
+          /* file:// has no usable origin — sending origin=null makes YouTube refuse */
+          (/^https?:/.test(location.origin||'') ? '&origin='+encodeURIComponent(location.origin) : '');
   f.allow = 'autoplay; encrypted-media; picture-in-picture';
   f.setAttribute('frameborder','0');
   f.setAttribute('tabindex','-1');
   f.setAttribute('aria-hidden','true');
   card.querySelector('.v-frame').appendChild(f);
   card.classList.add('playing');
+  var vol = card.querySelector('.v-vol');
+  if(vol){ vol.hidden = false; vol.classList.remove('on'); }
+  setLive(card, false);
+}
+
+/* ---- sound: muted by default, one card audible at a time ---- */
+function ytCmd(card, func, args){
+  var f = card.querySelector('iframe');
+  if(!f || !f.contentWindow) return;
+  try{
+    f.contentWindow.postMessage(JSON.stringify({event:'command',func:func,args:args||[]}),'*');
+  }catch(e){}
+}
+function setLive(card, on){
+  var b = card.querySelector('.v-live b');
+  if(b) b.textContent = on ? 'Playing with sound' : 'Playing muted';
+}
+function muteCard(card){
+  var vol = card.querySelector('.v-vol');
+  if(vol) vol.classList.remove('on');
+  var btn = card.querySelector('.v-sound');
+  if(btn) btn.setAttribute('aria-label','Unmute');
+  ytCmd(card,'mute');
+  setLive(card,false);
+}
+function unmuteCard(card){
+  $$('.v.playing').forEach(function(o){ if(o !== card) muteCard(o); });
+  var vol = card.querySelector('.v-vol'), r = card.querySelector('.v-range');
+  var v = r ? (+r.value || 0) : 70;
+  if(v === 0 && r){ v = 70; r.value = 70; }
+  if(vol){ vol.classList.add('on'); vol.style.setProperty('--p', v+'%'); }
+  var btn = card.querySelector('.v-sound');
+  if(btn) btn.setAttribute('aria-label','Mute');
+  ytCmd(card,'unMute');
+  ytCmd(card,'setVolume',[v]);
+  setLive(card,true);
 }
 function stopVid(card){
   var f = card.querySelector('iframe'); if(f) f.remove();
   card.classList.remove('playing');
+  var vol = card.querySelector('.v-vol');
+  if(vol){ vol.hidden = true; vol.classList.remove('on'); }
+  setLive(card,false);
 }
 if('IntersectionObserver' in window && !reduceMotion && !FRAMED){
   var vio = new IntersectionObserver(function(es){
@@ -1552,9 +1749,26 @@ $$('.v').forEach(function(c){
     return;
   }
   c.addEventListener('mouseenter',function(){ startVid(c); });
-  frame.addEventListener('click',function(){
+  frame.addEventListener('click',function(e){
+    if(e.target.closest('.v-vol')) return;      /* the volume pill is not a play toggle */
     if(c.classList.contains('playing')) stopVid(c); else startVid(c);
   });
+
+  var vol = c.querySelector('.v-vol');
+  if(vol){
+    vol.addEventListener('click',function(e){ e.stopPropagation(); });
+    c.querySelector('.v-sound').addEventListener('click',function(){
+      if(vol.classList.contains('on')) muteCard(c); else unmuteCard(c);
+    });
+    var r = c.querySelector('.v-range');
+    r.addEventListener('input',function(){
+      var v = +r.value;
+      vol.style.setProperty('--p', v+'%');
+      if(v === 0){ muteCard(c); return; }
+      if(!vol.classList.contains('on')) unmuteCard(c); else ytCmd(c,'setVolume',[v]);
+    });
+    r.addEventListener('click',function(e){ e.stopPropagation(); });
+  }
 });
 
 /* ============================================================
@@ -1604,25 +1818,126 @@ lb.addEventListener('touchend',function(e){
    BRIEF FORM  ->  pre-composed email
    ============================================================ */
 var brief = $('#brief');
+
+/* wipe anything typed earlier, including the success panel, so a visitor who
+   leaves the page and comes back starts from a blank form */
+function resetBrief(){
+  if(!brief) return;
+  brief.reset();
+  clearFieldErrors();
+  brief.hidden = false;
+  var done = $('#f-done'); if(done) done.hidden = true;
+  var note = $('#f-note');
+  if(note){ note.textContent = 'We reply within one working day.'; note.style.color = ''; }
+  var btn = brief.querySelector('button[type=submit]');
+  if(btn){ btn.disabled = false; btn.style.opacity = ''; }
+}
+function clearFieldErrors(){
+  if(!brief) return;
+  $$('.field.bad',brief).forEach(function(f){ f.classList.remove('bad'); });
+  $$('.err',brief).forEach(function(e){ e.textContent = ''; });
+}
+function markField(key,msg){
+  var el = brief.elements[key]; if(!el) return null;
+  var wrap = el.closest('.field');
+  if(wrap){
+    wrap.classList.add('bad');
+    var slot = wrap.querySelector('.err[data-for="'+key+'"]');
+    if(slot) slot.textContent = msg;
+  }
+  el.setAttribute('aria-invalid','true');
+  return el;
+}
+
 if(brief){
+  /* live cleanup: drop the error as soon as they start fixing the field */
+  brief.addEventListener('input',function(e){
+    var wrap = e.target.closest('.field');
+    if(wrap && wrap.classList.contains('bad')){
+      wrap.classList.remove('bad');
+      var sl = wrap.querySelector('.err'); if(sl) sl.textContent = '';
+      e.target.removeAttribute('aria-invalid');
+    }
+  });
+  /* the phone box only accepts digits, so 10 is reachable by typing alone */
+  var phoneEl = brief.elements.phone, ccEl = brief.elements.cc;
+  function ccDigits(){ return (ccEl ? ccEl.value : '+91').replace(/\D/g,''); }
+  function tidyPhone(){
+    var v = phoneEl.value.replace(/\D/g,'');
+    /* pasting "+91 98765 43210" used to become 9198765432 — strip the code instead */
+    var cd = ccDigits();
+    if(cd && v.length > 10 && v.indexOf(cd) === 0) v = v.slice(cd.length);
+    if(v.charAt(0) === '0' && v.length > 10) v = v.replace(/^0+/,'');
+    var cap = ({'+91':10,'+1':10})[ccEl ? ccEl.value : '+91'] || 14;
+    v = v.slice(0,cap);
+    if(v !== phoneEl.value) phoneEl.value = v;
+  }
+  if(phoneEl){
+    phoneEl.addEventListener('input',tidyPhone);
+    phoneEl.addEventListener('paste',function(){ setTimeout(tidyPhone,0); });
+  }
+  if(ccEl) ccEl.addEventListener('change',function(){
+    var ten = ({'+91':10,'+1':10})[ccEl.value];
+    phoneEl.maxLength = ten || 14;
+    phoneEl.placeholder = ten ? ten+'-digit mobile number' : 'Mobile number';
+    tidyPhone();
+  });
+
+  var againBtn = $('#f-again');
+  if(againBtn) againBtn.addEventListener('click',function(){
+    resetBrief();
+    var n = brief.elements.name; if(n) n.focus();
+  });
+
   brief.addEventListener('submit',function(e){
     e.preventDefault();
     var d = {};
-    ['name','email','phone','field','requirements','message'].forEach(function(k){
+    ['name','email','cc','phone','field','requirements','message'].forEach(function(k){
       var el = brief.elements[k]; d[k] = el ? el.value.trim() : '';
     });
-    if(!d.name || !d.email){
-      $('#f-note').textContent = 'Please add your name and email first.';
-      $('#f-note').style.color = '#9FB2FF';
-      (d.name ? brief.elements.email : brief.elements.name).focus();
+
+    clearFieldErrors();
+    var bad = [];
+    if(!d.name)                              bad.push(['name','Please tell us your name.']);
+    else if(!/^[A-Za-z][A-Za-z .'-]*$/.test(d.name))
+                                             bad.push(['name','Letters only — no numbers or symbols.']);
+    if(!d.email)                             bad.push(['email','We need an email to reply to.']);
+    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email))
+                                             bad.push(['email','That email does not look right.']);
+    var TEN = {'+91':1,'+1':1};
+    if(!d.phone)                             bad.push(['phone','Please add a contact number.']);
+    else if(TEN[d.cc] && !/^\d{10}$/.test(d.phone))
+                                             bad.push(['phone','Enter exactly 10 digits, without '+d.cc+'.']);
+    else if(!TEN[d.cc] && !/^\d{6,14}$/.test(d.phone))
+                                             bad.push(['phone','That number does not look right.']);
+    if(!d.requirements)                      bad.push(['requirements','Tell us briefly what you need.']);
+
+    var note = $('#f-note');
+    if(bad.length){
+      var first = null;
+      bad.forEach(function(b){ var el = markField(b[0],b[1]); if(!first) first = el; });
+      note.textContent = bad.length === 1 ? 'One field needs a moment.'
+                                          : bad.length+' fields need a moment.';
+      note.style.color = '#FF8A9B';
+      if(first) first.focus();
       return;
     }
-    var note = $('#f-note'), btn = brief.querySelector('button[type=submit]');
     note.style.color = '';
 
+    function succeed(){
+      brief.hidden = true;
+      var done = $('#f-done');
+      if(done){
+        done.hidden = false;
+        var t = done.querySelector('.fd-tick');
+        if(t){ t.style.animation = 'none'; void t.offsetWidth; t.style.animation = ''; }
+        done.scrollIntoView({behavior:'smooth',block:'center'});
+      }
+    }
+
+    var btn = brief.querySelector('button[type=submit]');
     if(FORM_ENDPOINT){
-      btn.disabled = true;
-      btn.style.opacity = '.6';
+      btn.disabled = true; btn.style.opacity = '.6';
       note.textContent = 'Sending…';
       d.sentAt = new Date().toISOString();
       d.page = location.hash || '#/';
@@ -1630,28 +1945,18 @@ if(brief){
         method:'POST', mode:'no-cors',
         headers:{'Content-Type':'text/plain;charset=utf-8'},
         body: JSON.stringify(d)
-      }).then(function(){
-        brief.reset();
-        note.textContent = 'Thanks — your brief is in. We reply within one working day.';
-      }).catch(function(){
-        note.textContent = 'That did not go through. Please message us on WhatsApp or email ' + MAIL + '.';
-      }).then(function(){
+      }).then(succeed).catch(function(){
         btn.disabled = false; btn.style.opacity = '';
+        note.textContent = 'That did not go through. Please message us on WhatsApp or email '+MAIL+'.';
+        note.style.color = '#FF8A9B';
       });
       return;
     }
 
-    var body =
-      'Name: '+d.name+'\n'+
-      'Email: '+d.email+'\n'+
-      'Contact number: '+(d.phone||'-')+'\n'+
-      'Field: '+d.field+'\n'+
-      'Requirements: '+(d.requirements||'-')+'\n\n'+
-      'Message:\n'+(d.message||'-')+'\n';
-    window.location.href = 'mailto:'+MAIL+
-      '?subject='+encodeURIComponent('New project brief — '+d.name+' ('+d.field+')')+
-      '&body='+encodeURIComponent(body);
-    note.textContent = 'Opening your email app… if nothing happens, write to '+MAIL+' directly.';
+    /* No endpoint configured yet: say so plainly rather than show a false
+       confirmation for a brief nobody will receive. */
+    note.textContent = 'The form is not connected yet — please message us on WhatsApp or email '+MAIL+'.';
+    note.style.color = '#FF8A9B';
   });
 }
 
@@ -1661,21 +1966,39 @@ if(brief){
 var pages = $$('.page');
 var navLinks = $$('[data-route]');
 var TITLES = {
-  '/':'The Progency — Creative and IT Agency',
-  '/services':'Services — The Progency',
-  '/services/creative':'Creative Services — The Progency',
-  '/services/it':'IT Services — The Progency',
-  '/work':'Work — The Progency',
-  '/work/creative':'Creative Work — The Progency',
-  '/work/it':'IT Work — The Progency',
-  '/graphics':'Graphics & Thumbnails — The Progency',
-  '/about':'About — The Progency',
-  '/contact':'Start a project — The Progency'
+  "/": "The Progency — Creative and IT Agency in India",
+  "/services": "Services — Video, Motion, Web, Apps and AI | The Progency",
+  "/services/creative": "Creative Services — Video Editing and Motion Design | The Progency",
+  "/services/it": "IT Services — Web, Apps, AI and Automation | The Progency",
+  "/work": "Our Work — Video, Motion and Software Projects | The Progency",
+  "/work/creative": "Creative Work — Video Editing and Motion Design Portfolio | The Progency",
+  "/work/it": "IT Work — Websites and Software Projects | The Progency",
+  "/graphics": "Graphics and Thumbnails Portfolio | The Progency",
+  "/about": "About The Progency — How We Work",
+  "/contact": "Start a Project — Contact The Progency"
 };
+var DESCS = {
+  "/": "A creative and IT agency in one team: video editing, motion design and graphics, plus websites, apps, AI and automation. Serving businesses across India.",
+  "/services": "Two sides of one studio. Creative: video editing, motion design, graphics and thumbnails. IT: web development, apps, AI solutions and automation.",
+  "/services/creative": "Video editing, motion design, short-form content, graphics and thumbnails for brands, founders and creators who need to look sharp everywhere.",
+  "/services/it": "Websites, web applications, AI solutions and business automation, built to be fast, maintainable and genuinely useful.",
+  "/work": "Selected work from both sides of the studio: edited video and motion design, alongside shipped web and software projects.",
+  "/work/creative": "Documentary edits, motion design, logo animation and short-form video. Watch the work rather than read about it.",
+  "/work/it": "Shipped software: websites, web applications and tools, with the stack and the problem each one solves.",
+  "/graphics": "Thumbnails, social graphics and brand visuals designed to earn the click without misleading the viewer.",
+  "/about": "One team covering creative and IT, so nothing falls through the handover gap. How we work, what we use and what we say no to.",
+  "/contact": "Tell us what you need and we reply within one working day. WhatsApp, email or send a project brief."
+};
+var SITE_URL = "https://theprogency.in";
+function cleanPath(){
+  var p = location.pathname.replace(/\/+$/,'') || '/';
+  return p.charAt(0) === '/' ? p : '/';
+}
 function route(){
-  var hash = location.hash.replace(/^#/,'') || '/';
-  if(hash.charAt(0) !== '/') hash = '/';
-  var target = pages.filter(function(p){return p.getAttribute('data-page')===hash})[0] || pages[0];
+  var hash = cleanPath();
+  var target = pages.filter(function(p){return p.getAttribute('data-page')===hash})[0] || null;
+  if(!target){ document.body.setAttribute('data-404','1'); target = pages[0]; }
+  else document.body.removeAttribute('data-404');
   pages.forEach(function(p){ p.classList.toggle('active', p===target) });
   var active = target.getAttribute('data-page');
   navLinks.forEach(function(a){
@@ -1683,18 +2006,33 @@ function route(){
     a.classList.toggle('on', r === active || (r !== '/' && active.indexOf(r+'/') === 0));
   });
   document.title = TITLES[active] || 'The Progency';
+  var dsc = document.querySelector('meta[name="description"]');
+  if(dsc && typeof DESCS !== 'undefined' && DESCS[active]) dsc.setAttribute('content', DESCS[active]);
+  var can = document.querySelector('link[rel="canonical"]');
+  if(can && typeof SITE_URL !== 'undefined'){
+    can.setAttribute('href', SITE_URL + (active === '/' ? '/' : active + '/'));
+  }
   closeMenu();
   if(lb.classList.contains('open')) lbClose();
   window.scrollTo({top:0,behavior:'auto'});
   observeReveals();
   if(typeof splitHeadings === 'function') splitHeadings();
+  /* leaving contact wipes the brief, so coming back is always a blank form */
+  if(typeof resetBrief === 'function') resetBrief();
+  if(typeof seedAura === 'function') seedAura();
 }
-window.addEventListener('hashchange',route);
+window.addEventListener('popstate',route);
 document.addEventListener('click',function(e){
   var a = e.target.closest('a[data-link]'); if(!a) return;
-  if(a.getAttribute('href') === location.hash){
-    e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); closeMenu();
+  if(e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;   /* let new-tab work */
+  var href = a.getAttribute('href');
+  if(!href || href.charAt(0) !== '/') return;
+  e.preventDefault();
+  if(href.replace(/\/+$/,'') === cleanPath().replace(/\/+$/,'')){
+    window.scrollTo({top:0,behavior:'smooth'}); closeMenu(); return;
   }
+  history.pushState(null, '', href);
+  route();
 });
 
 /* ============================================================
@@ -1802,19 +2140,32 @@ var nv = $('#net'), nctx = nv.getContext('2d',{alpha:true});
 var W=0, H=0, DPR=1;
 
 /* --- mesh: dense plexus, hub nodes, random twinkle away from the cursor --- */
-var NODES = [], LINK_BASE = 152, HUB_BOOST = 1.55;
+var NODES = [], LINK_BASE = 142, HUB_BOOST = 1.55;   /* shorter hops, many more of them */
 var MAX_LINK = LINK_BASE * HUB_BOOST;
 var gridMap = null, GCELL = 1;
 
 function buildNodes(){
-  var target = Math.round(Math.min(230, Math.max(60, (W*H)/8600)));
+  var target = Math.round(Math.min(280, Math.max(80, (W*H)/7200)));   /* dense, like a neural net */
   NODES = [];
+  /* Scatter a few loose centres and hang most of the dots around them, so the
+     spacing comes out uneven: tight knots in places, open gaps in others,
+     instead of the even dusting it had before. */
+  var CL = [], cn = 5 + Math.floor(Math.random()*4);
+  for(var c=0;c<cn;c++) CL.push({x:Math.random()*W, y:Math.random()*H, r:150 + Math.random()*260});
   for(var i=0;i<target;i++){
     var hub = Math.random() < 0.16;                 /* fan-shaped connectors */
     var big = hub || Math.random() < 0.2;
+    var px, py;
+    if(Math.random() < 0.45){
+      var cl = CL[(Math.random()*CL.length)|0];
+      var ca = Math.random()*6.283, cr = Math.pow(Math.random(), 0.6)*cl.r;
+      px = cl.x + Math.cos(ca)*cr; py = cl.y + Math.sin(ca)*cr;
+      if(px < 0) px += W; else if(px > W) px -= W;
+      if(py < 0) py += H; else if(py > H) py -= H;
+    } else { px = Math.random()*W; py = Math.random()*H; }
     NODES.push({
-      x: Math.random()*W, y: Math.random()*H,
-      vx:(Math.random()-.5)*0.34, vy:(Math.random()-.5)*0.34,   /* livelier */
+      x: px, y: py,
+      vx:(Math.random()-.5)*0.19, vy:(Math.random()-.5)*0.19,   /* slower still */
       r: big ? 1.3+Math.random()*1.4 : 0.6+Math.random()*0.7,
       hub: hub,
       big: big,
@@ -1854,7 +2205,7 @@ window.addEventListener('resize',resize);
 var mouse = {x:W/2,y:H/2,active:false};
 var glow  = {x:W/2,y:H/2};
 var trail = [], sparks = [];
-var MAX_TRAIL = 30, MAX_SPARKS = 72;
+var MAX_TRAIL = 42, MAX_SPARKS = 110;
 
 if(fine && !reduceMotion){
   window.addEventListener('pointermove',function(e){
@@ -1872,9 +2223,9 @@ if(fine && !reduceMotion){
 function addSpark(x,y,boost){
   if(sparks.length >= MAX_SPARKS) sparks.shift();
   var a = Math.random()*Math.PI*2, sp = (0.12+Math.random()*0.55)*(boost||1);
-  sparks.push({x:x+(Math.random()-.5)*34, y:y+(Math.random()-.5)*34,
+  sparks.push({x:x+(Math.random()-.5)*30, y:y+(Math.random()-.5)*30,
     vx:Math.cos(a)*sp, vy:Math.sin(a)*sp-0.1, life:1,
-    decay:0.012+Math.random()*0.02, size:0.75+Math.random()*1.85,
+    decay:0.009+Math.random()*0.016, size:0.6+Math.random()*1.5,
     rot:Math.random()*Math.PI, spin:(Math.random()-.5)*0.055,
     tw:0.12+Math.random()*0.2, ph:Math.random()*6.28, blue:Math.random()<0.42});
 }
@@ -1884,8 +2235,8 @@ function drawSpark(x,y,r,rot,alpha,blue){
   ctx.quadraticCurveTo(0,0,r,0); ctx.quadraticCurveTo(0,0,0,r);
   ctx.quadraticCurveTo(0,0,-r,0); ctx.quadraticCurveTo(0,0,0,-r);
   ctx.closePath();
-  ctx.fillStyle = blue ? 'rgba(99,129,255,'+(alpha*0.3).toFixed(3)+')'
-                       : 'rgba(170,190,255,'+(alpha*0.28).toFixed(3)+')';
+  ctx.fillStyle = blue ? 'rgba(99,129,255,'+(alpha*0.46).toFixed(3)+')'
+                       : 'rgba(170,190,255,'+(alpha*0.44).toFixed(3)+')';
   ctx.fill();
   ctx.scale(0.5,0.5);
   ctx.fillStyle = blue ? 'rgba(175,195,255,'+(alpha*0.95).toFixed(3)+')'
@@ -1930,9 +2281,67 @@ function drawNet(t){
   var mx = glow.x, my = glow.y;
   var i, j, k, a, b, dx, dy, d;
 
+  /* Nodes inside PULL_R lean toward the pointer, hardest at the centre and
+     fading to nothing at the edge, so only the nearby mesh follows and the
+     rest of the field keeps drifting as before. */
+  /* Same gentle lean the whole field used to have, just limited to a few dots
+     at a time. The force falls off with distance and the damping lets them
+     drift away again on their own, so nothing is ever held. */
+  var PULL_R = 260, PULL = 0.055, RELEASE = 400;
+
+  if(t > crewRoll){ CREW_N = 4 + Math.floor(Math.random()*2); crewRoll = t + 4000 + Math.random()*5000; }
+
+  if(live){
+    /* let go of anyone who has fallen too far behind */
+    for(i=CREW.length-1;i>=0;i--){
+      a = CREW[i]; dx = mx-a.x; dy = my-a.y;
+      if(dx*dx + dy*dy > RELEASE*RELEASE){ a.crew = 0; CREW.splice(i,1); }
+    }
+    /* and immediately recruit the nearest free node to take their place */
+    /* refill at most two a frame: still instant to the eye, and it keeps a
+       fast-moving pointer from rescanning every node eight times over */
+    var guard = 0;
+    while(CREW.length < CREW_N && guard++ < 2){
+      var best = null, bestD = 1e9;
+      for(i=0;i<NODES.length;i++){
+        a = NODES[i]; if(a.crew) continue;
+        dx = mx-a.x; if(dx > 340 || dx < -340) continue;
+        dy = my-a.y; if(dy > 340 || dy < -340) continue;
+        var dd = dx*dx + dy*dy;
+        if(dd < bestD){ bestD = dd; best = a; }
+      }
+      if(!best) break;
+      best.crew = 1; CREW.push(best);
+    }
+  } else if(CREW.length){
+    for(i=0;i<CREW.length;i++) CREW[i].crew = 0;
+    CREW.length = 0;
+  }
+
   for(i=0;i<NODES.length;i++){
     a = NODES[i];
-    if(!reduceMotion){ a.x += a.vx; a.y += a.vy; }
+    if(!reduceMotion){
+      if(live && a.crew){
+        dx = mx-a.x; dy = my-a.y;
+        d = Math.sqrt(dx*dx + dy*dy);
+        if(d < PULL_R && d > 1){
+          var f = (1 - d/PULL_R);
+          f = f*f*PULL*(0.55 + a.bias*0.9);    /* each one leans by its own amount */
+          a.hx = (a.hx||0) + (dx/d)*f;
+          a.hy = (a.hy||0) + (dy/d)*f;
+        }
+      }
+      /* a slow random walk, so the field drifts rather than sliding straight */
+      if(Math.random() < 0.014){
+        a.vx += (Math.random()-0.5)*0.073;
+        a.vy += (Math.random()-0.5)*0.073;
+        var sp = Math.sqrt(a.vx*a.vx + a.vy*a.vy);
+        if(sp > 0.28){ a.vx *= 0.28/sp; a.vy *= 0.28/sp; }
+      }
+      /* spring back to the free-drifting path once the pointer leaves */
+      a.hx = (a.hx||0)*0.90; a.hy = (a.hy||0)*0.90;
+      a.x += a.vx + a.hx; a.y += a.vy + a.hy;
+    }
     if(a.x < -80) a.x = W+80; else if(a.x > W+80) a.x = -80;
     if(a.y < -80) a.y = H+80; else if(a.y > H+80) a.y = -80;
   }
@@ -1971,23 +2380,24 @@ function drawNet(t){
     }
   }
 
-  /* ---- 4-6 lines reaching for the cursor ---- */
+  /* ---- lines reach from the cursor to whoever is nearby, crew or not; only
+         the crew actually travels in ---- */
   var near = [];
   if(live){
     for(i=0;i<NODES.length;i++){
       a = NODES[i];
-      dx = a.x-mx; if(dx>400||dx<-400) continue;
-      dy = a.y-my; if(dy>400||dy<-400) continue;
-      d = Math.sqrt(dx*dx+dy*dy);
-      if(d < 400) near.push({n:a,d:d});
+      dx = a.x-mx; if(dx > RELEASE || dx < -RELEASE) continue;
+      dy = a.y-my; if(dy > RELEASE || dy < -RELEASE) continue;
+      d = Math.sqrt(dx*dx + dy*dy);
+      if(d < RELEASE) near.push({n:a, d:d});
     }
-    near.sort(function(p,q2){return p.d-q2.d});
-    var take = Math.min(4 + Math.round(1 + Math.sin(t*0.0004)), near.length);
+    near.sort(function(p,q2){ return p.d - q2.d });
+    var take = Math.min(8, near.length);
     nctx.lineWidth = 1.15;
     for(i=0;i<take;i++){
       a = near[i].n; d = near[i].d;
-      var fade = 1 - d/400;
-      nctx.strokeStyle = 'rgba(126,152,255,'+(fade*fade*0.65*(0.5+a.bias*0.5)).toFixed(3)+')';
+      var fade = 1 - d/RELEASE;
+      nctx.strokeStyle = 'rgba(126,152,255,'+(fade*fade*0.7*(0.5+a.bias*0.5)).toFixed(3)+')';
       nctx.beginPath(); nctx.moveTo(mx,my); nctx.lineTo(a.x,a.y); nctx.stroke();
     }
   }
@@ -2016,11 +2426,14 @@ function drawNet(t){
     nctx.beginPath(); nctx.arc(a.x,a.y,a.r,0,6.283); nctx.fill();
   }
 
-  /* the handful caught by the cursor sit brighter and perfectly still */
+  /* the crew sits brighter, so you can see which ones the cursor has */
   if(live){
-    for(i=0;i<Math.min(6,near.length);i++){
-      a = near[i].n;
-      nctx.fillStyle = 'rgba(190,206,255,'+(0.95*(1-near[i].d/400)).toFixed(3)+')';
+    for(i=0;i<CREW.length;i++){
+      a = CREW[i];
+      dx = a.x-mx; dy = a.y-my;
+      d = Math.sqrt(dx*dx + dy*dy);
+      if(d > RELEASE) continue;
+      nctx.fillStyle = 'rgba(190,206,255,'+(0.95*(1 - d/RELEASE)).toFixed(3)+')';
       nctx.beginPath(); nctx.arc(a.x,a.y,a.r*1.25,0,6.283); nctx.fill();
     }
   }
@@ -2032,13 +2445,16 @@ function frame(t){
 
   if(bgSvg && !reduceMotion){
     var sc = window.scrollY || 0;
-    var rot = sc*0.035 + t*0.0014;
+    var rot = sc*0.055;              /* turned by scroll alone — still when still */
     var scl = 1 + Math.sin(t*0.00035)*0.035 + Math.min(0.3, sc/3600);
     var lx = fine ? (mouse.x - W/2)*0.014 : 0;
     var ly = fine ? (mouse.y - H/2)*0.014 : 0;
     bgSvg.style.transform = 'translate3d('+lx.toFixed(1)+'px,'+ly.toFixed(1)+'px,0) rotate('+
       rot.toFixed(2)+'deg) scale('+scl.toFixed(3)+')';
+    stepEdgeGlow(t);
   }
+  if(A3.length && !reduceMotion) applyA3();
+
   if(mqShell && !reduceMotion){
     var sk = Math.max(-3.5, Math.min(3.5, scrollVel*0.18));
     mqShell.style.transform = 'skewY('+sk.toFixed(2)+'deg)';
@@ -2053,8 +2469,8 @@ function frame(t){
   var dx = mouse.x-prevX, dy = mouse.y-prevY;
   var speed = Math.sqrt(dx*dx+dy*dy);
   prevX = mouse.x; prevY = mouse.y;
-  if(mouse.active && speed > 1.1){
-    var n = Math.min(4, Math.floor(speed/9) + (Math.random()<0.55?1:0));
+  if(mouse.active && speed > 0.6){
+    var n = Math.min(6, Math.floor(speed/5) + (Math.random()<0.8?1:0));
     for(var s=0;s<n;s++) addSpark(glow.x,glow.y,1);
   }
 
@@ -2065,7 +2481,7 @@ function frame(t){
   if(mouse.active){
     for(var i=0;i<trail.length;i++){
       var p = trail[i], k = i/trail.length;
-      var r = 34+k*130, a = Math.pow(k,3.1)*0.05;
+      var r = 26+k*104, a = Math.pow(k,2.9)*0.055;
       var g = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,r);
       g.addColorStop(0,'rgba(61,90,254,'+a.toFixed(4)+')');
       g.addColorStop(0.35,'rgba(61,90,254,'+(a*0.5).toFixed(4)+')');
@@ -2158,6 +2574,73 @@ function splitInto(node,out){
     o.appendChild(inner); out.push(o);
   }
 }
+/* ---- bottom-CTA headline: scroll-scrubbed 3D assembly ---- */
+function split3D(h){
+  if(h.getAttribute('data-split')) return;
+  h.setAttribute('data-split','1');
+  h.classList.add('a3');
+  var words = [];
+  function walk(node,target){
+    Array.prototype.slice.call(node.childNodes).forEach(function(n){
+      if(n.nodeType === 3){
+        n.textContent.split(/(\s+)/).forEach(function(part){
+          if(!part) return;
+          if(!part.trim()){ target.appendChild(document.createTextNode(part)); return; }
+          var w = document.createElement('span');
+          w.className = 'w3'; w.textContent = part;
+          target.appendChild(w); words.push(w);
+        });
+      } else if(n.nodeName === 'BR'){
+        target.appendChild(n.cloneNode());
+      } else {
+        var holder = n.cloneNode(false);
+        walk(n, holder);
+        target.appendChild(holder);
+      }
+    });
+  }
+  var frag = document.createDocumentFragment();
+  walk(h, frag);
+  h.innerHTML = '';
+  h.appendChild(frag);
+
+  /* each word gets its own scattered origin: a push in depth, an offset and a tilt */
+  words.forEach(function(w){
+    w._s = {
+      z: 260 + Math.random()*620,
+      x: (Math.random()-0.5)*320,
+      y: (Math.random()-0.5)*120,
+      rx: (Math.random()-0.5)*80,
+      ry: (Math.random()-0.5)*90,
+      rz: (Math.random()-0.5)*26,
+      d: Math.random()*0.32                    /* its own slice of the scroll */
+    };
+  });
+  A3.push({h:h, w:words});
+  applyA3(0);
+}
+function applyA3(force){
+  for(var i=0;i<A3.length;i++){
+    var it = A3[i], r = it.h.getBoundingClientRect();
+    if(r.bottom < -200 || r.top > H + 300) continue;
+    /* 0 while the line is low on screen, 1 once it has risen to about a third up */
+    var raw = 1 - (r.top - H*0.3) / (H*0.62);
+    var p = raw < 0 ? 0 : raw > 1 ? 1 : raw;
+    for(var j=0;j<it.w.length;j++){
+      var w = it.w[j], st = w._s;
+      var local = (p - st.d) / (1 - st.d);
+      local = local < 0 ? 0 : local > 1 ? 1 : local;
+      var e = 1 - Math.pow(1-local, 3);          /* ease out */
+      var k = 1 - e;
+      w.style.opacity = (e*e).toFixed(3);
+      w.style.transform = k < 0.001 ? 'none' :
+        'translate3d('+(st.x*k).toFixed(1)+'px,'+(st.y*k).toFixed(1)+'px,'+(st.z*k).toFixed(1)+'px)'+
+        ' rotateX('+(st.rx*k).toFixed(1)+'deg) rotateY('+(st.ry*k).toFixed(1)+'deg)'+
+        ' rotateZ('+(st.rz*k).toFixed(1)+'deg)';
+    }
+  }
+}
+
 function splitOne(h){
   if(h.getAttribute('data-split')) return;
   h.setAttribute('data-split','1');
@@ -2177,9 +2660,42 @@ function revealHeading(h){
 /* h1 fires on page entry; h2 waits until it scrolls into view */
 function splitHeadings(){
   var page = $('.page.active'); if(!page) return;
+  A3 = [];
+  $$('.cta h2',page).forEach(function(h){
+    h.removeAttribute('data-split');
+    if(reduceMotion){ h.style.opacity = 1; return; }
+    split3D(h);
+  });
   $$('h1',page).forEach(function(h){ splitOne(h); revealHeading(h); });
   $$('h2',page).forEach(function(h){ splitOne(h); });
 }
+
+/* every glass panel gets its own drifting pool of light, offset so the
+   page never pulses in unison */
+function seedAura(root){
+  $$('.cta.glass, .door.glass, .stat.glass, .sp.glass',root||document).forEach(function(g){
+    if(!g.querySelector(':scope > .aura')){
+      var a = document.createElement('i');
+      a.className = 'aura';
+      a.style.animationDelay = (-Math.random()*17).toFixed(2)+'s';
+      a.style.animationDuration = (13 + Math.random()*9).toFixed(1)+'s';
+      g.insertBefore(a, g.firstChild);
+    }
+    /* observe every time: the first seed can run before the observer exists */
+    if(auraIO && !g._auraWatched){ g._auraWatched = 1; auraIO.observe(g); }
+  });
+}
+/* only the panels on screen keep their light moving — off-screen ones are
+   parked, which keeps dozens of panels from compositing all at once */
+var auraIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+  es.forEach(function(e){ e.target.classList.toggle('lit-aura', e.isIntersecting); });
+},{rootMargin:'120px'}) : null;
+if(!auraIO){
+  var st = document.createElement('style');
+  st.textContent = '.glass > .aura{animation-play-state:running}';
+  document.head.appendChild(st);
+}
+seedAura();
 
 /* ============================================================
    MAGNETIC BUTTONS + CARD TILT
@@ -2218,6 +2734,103 @@ if(fine && !reduceMotion){
    BACKGROUND LOGO
    ============================================================ */
 var bgLogo = $('#bglogo'), bgSvg = bgLogo ? bgLogo.querySelector('svg') : null;
+
+/* ---- edge light ----------------------------------------------------------
+   A travelling light on the outline, built from five stroked copies of the
+   same path. The widest carries a long, very faint dash; each next one is
+   narrower, shorter and brighter; the last is a hairline. All five are
+   centred on the same point, so together they read as one thin bright line
+   inside a deep feathered glow that tapers away along the edge.
+   Only dash offset and opacity change per frame, so it stays cheap.
+   -------------------------------------------------------------------------- */
+var blGlowG = $('#blglows'), blRail = $('#blrail');
+var EDGE_LEN = 0;
+/* A gaussian blur would feather this perfectly but has to re-run every frame,
+   which cost about 35fps. Instead the falloff is built from eleven stroked
+   copies: width shrinks on a curve while brightness climbs on a steeper one,
+   and each covers a shorter stretch of edge than the last. Enough steps that
+   the banding disappears, and it costs nothing but strokes. */
+var LAYERS = (function(){
+  var out = [], N = 20;   /* enough steps to read smooth, few enough to stay cheap */
+  for(var i=0;i<N;i++){
+    var u = i/(N-1);                       /* 0 = widest and faintest, 1 = the line */
+    out.push({
+      w:    31*Math.pow(1-u, 2.5) + 0.3,   /* tighter bloom than before */
+      span: 0.2 - 0.168*u,
+      a:    0.027 + Math.pow(u, 4.0)*0.99  /* brighter again */
+    });
+  }
+  return out;
+})();
+var GLOWS = [], ringReady = false;
+var SVGNS = 'http://www.w3.org/2000/svg';
+
+function newGlow(now){
+  return {
+    pos:   Math.random()*(EDGE_LEN || 1),
+    speed: 0.0021 + Math.random()*0.0036,        /* about 2-5 minutes for a lap */
+    scale: 0.7 + Math.random()*0.75,             /* some run longer than others */
+    born:  now,
+    life:  8000 + Math.random()*9000,            /* 8-17s: comes and goes sooner */
+    peak:  0.86 + Math.random()*0.14
+  };
+}
+
+function initEdgeGlow(){
+  if(ringReady || !blGlowG || !blRail) return;
+  try{ EDGE_LEN = blRail.getTotalLength(); }catch(e){ return; }
+  if(!EDGE_LEN) return;
+  var d = blRail.getAttribute('d'), now = performance.now();
+  for(var g=0; g<1; g++){
+    var gl = newGlow(now);
+    gl.born = now - Math.random()*gl.life;
+    gl.paths = [];
+    for(var i=0;i<LAYERS.length;i++){
+      var el = document.createElementNS(SVGNS,'path');
+      el.setAttribute('d', d);
+      el.setAttribute('fill','none');
+      el.setAttribute('stroke', i > LAYERS.length-3 ? '#eaf2ff' : (i > LAYERS.length-6 ? '#88a8ff' : '#3D5AFE'));
+      el.setAttribute('stroke-width', LAYERS[i].w);
+      el.setAttribute('stroke-linecap','round');
+      el.setAttribute('opacity','0');
+      blGlowG.appendChild(el);
+      gl.paths.push(el);
+    }
+    GLOWS.push(gl);
+  }
+  ringReady = true;
+}
+
+function stepEdgeGlow(t){
+  if(!ringReady){ initEdgeGlow(); if(!ringReady) return; }
+  var boost = LIGHT ? 0.6 : 1;
+  for(var k=0;k<GLOWS.length;k++){
+    var g = GLOWS[k];
+    if(t - g.born > g.life){
+      var fresh = newGlow(t);
+      fresh.paths = g.paths;
+      GLOWS[k] = g = fresh;
+    }
+    var p = (t - g.born)/g.life;
+    var fade = p < 0.28 ? p/0.28 : (p > 0.6 ? (1-p)/0.4 : 1);
+    if(fade < 0) fade = 0;
+    fade = fade*fade*(3 - 2*fade);
+
+    g.pos += g.speed*16.7;                       /* outline winds CCW: + is clockwise */
+    if(g.pos > EDGE_LEN) g.pos -= EDGE_LEN;
+
+    for(var i=0;i<LAYERS.length;i++){
+      var L = LAYERS[i], el = g.paths[i];
+      var dash = EDGE_LEN*L.span*g.scale;
+      if(dash > EDGE_LEN*0.9) dash = EDGE_LEN*0.9;
+      /* centre every layer on the same point so they nest */
+      el.setAttribute('stroke-dasharray', dash.toFixed(1)+' '+(EDGE_LEN - dash).toFixed(1));
+      el.setAttribute('stroke-dashoffset', (-(g.pos - dash/2)).toFixed(1));
+      el.setAttribute('opacity', (fade*g.peak*L.a*boost).toFixed(3));
+    }
+  }
+}
+
 document.addEventListener('pointerover',function(e){
   if(!bgLogo) return;
   bgLogo.classList.toggle('lit', !!e.target.closest('.btn, .door, .glass, .g, .tog'));

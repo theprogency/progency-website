@@ -8,10 +8,9 @@
     // Everything inside ./public is served at the site root.
     // Files outside it (README, .gitignore, the Apps Script backend)
     // stay private — they are not uploaded.
-    "directory": "./public"
+    "directory": "./public",
 
-    // Optional: add a public/404.html, then uncomment the line below
-    // to serve it for URLs that match no file.
-    // "not_found_handling": "404-page"
+    // unmatched URLs get the styled 404 page rather than a bare message
+    "not_found_handling": "404-page"
   }
 }
