@@ -590,6 +590,10 @@ const notFound = readFileSync('public/index.html', 'utf8')
   .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">');
 writeFileSync('public/404.html', notFound);
 
+/* Files that are not generated — images, and the Google Search Console
+   verification file, which must stay served at the site root — live in
+   public/ and are simply left alone by this script. */
+
 /* ---- robots.txt ---- */
 writeFileSync('public/robots.txt', `User-agent: *
 Allow: /
