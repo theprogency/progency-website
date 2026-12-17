@@ -57,8 +57,8 @@ var FORMS = {
     title: 'New career application',
     colour: 1294839,                                   /* a calmer blue */
     headers: ['Received', 'Name', 'Email', 'Country code', 'Phone', 'Working field',
-              'Role wanted', 'Experience', 'Looking for', 'Portfolio', 'Message', 'Page'],
-    fields: ['name', 'email', 'cc', 'phone', 'field', 'role', 'experience',
+              'Experience', 'Looking for', 'Portfolio', 'Message', 'Page'],
+    fields: ['name', 'email', 'cc', 'phone', 'field', 'experience',
              'worktype', 'portfolio', 'message', 'page']
   }
 };
@@ -155,7 +155,7 @@ function testCareer() {
   doPost({ postData: { contents: JSON.stringify({
     type: 'career', name: 'Test Applicant', email: 'applicant@example.com',
     cc: '+91', phone: '9999999999', field: 'Motion Design',
-    role: 'Motion designer, full-time', experience: '1-3 years',
+    experience: '1-3 years',
     worktype: 'Full-time', portfolio: 'https://example.com/work',
     message: 'Testing the careers pipeline.', page: '/careers/'
   })}});

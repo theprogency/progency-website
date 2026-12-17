@@ -11,3 +11,6 @@ secrets.*
 
 # wrangler local state
 .wrangler/
+
+# generated preview copy of the home page, for hosts that serve only one file
+preview/

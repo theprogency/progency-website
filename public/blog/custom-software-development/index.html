@@ -56,6 +56,7 @@
   --grid-2:rgba(255,255,255,.018);
   --vignette:rgba(0,0,0,.62);
   --field-bg:rgba(255,255,255,.04);
+  --sel-bg:rgba(13,15,23,.975);
   --opt-bg:#0a0a0a;
   --grain-op:.022;
 
@@ -103,6 +104,7 @@
   --grid-2:rgba(20,21,26,.022);
   --vignette:rgba(190,183,170,.38);
   --field-bg:rgba(255,255,255,.6);
+  --sel-bg:rgba(251,250,247,.985);
   --opt-bg:#F4F1EB;
   --grain-op:.012;
 }
@@ -811,6 +813,43 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23888888' stroke-width='1.8'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 16px center}
 .field select option{background:var(--opt-bg);color:var(--ink)}
+/* ---- dropdown -------------------------------------------------------------
+   A native <select> drops a list drawn by the operating system, which cannot
+   take the glass treatment. The real select stays in the form (so it submits,
+   and so the form works with no JavaScript); this is drawn over it. */
+.sel{position:relative}
+.sel select{position:absolute;inset:0;opacity:0;pointer-events:none}
+.sel-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;padding:14px 16px;border-radius:var(--r-s);background:var(--field-bg);
+  border:1px solid var(--line);color:var(--ink);font:inherit;font-size:.92rem;
+  text-align:left;cursor:pointer;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  transition:border-color .35s,box-shadow .35s,background .35s}
+.sel-btn:hover{border-color:rgba(120,145,255,.4)}
+.sel-btn svg{width:12px;height:8px;flex:none;color:var(--ink-4);transition:transform .3s var(--ease)}
+.sel.open .sel-btn{border-color:rgba(120,145,255,.6);background:rgba(255,255,255,.06);
+  box-shadow:0 0 0 1px rgba(61,90,254,.35),0 0 34px -10px rgba(61,90,254,.8)}
+.sel.open .sel-btn svg{transform:rotate(180deg)}
+.field.bad .sel-btn{border-color:rgba(255,120,140,.6)}
+
+.sel-list{position:absolute;z-index:60;left:0;right:0;top:calc(100% + 7px);
+  max-height:260px;overflow-y:auto;overscroll-behavior:contain;
+  padding:6px;border-radius:var(--r-m);
+  background:var(--sel-bg);
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);
+  box-shadow:var(--glass-edge),0 28px 60px -22px rgba(0,0,0,.85),0 0 40px -18px rgba(61,90,254,.5);
+  opacity:0;transform:translateY(-6px);pointer-events:none;
+  transition:opacity .22s var(--ease),transform .22s var(--ease)}
+.sel.open .sel-list{opacity:1;transform:none;pointer-events:auto}
+.sel-list [role=option]{padding:10px 13px;border-radius:9px;cursor:pointer;
+  font-size:.9rem;color:var(--ink-2);transition:background .2s,color .2s}
+.sel-list [role=option]:hover,.sel-list [role=option].here{background:rgba(120,145,255,.16);color:var(--ink)}
+.sel-list [role=option][aria-selected=true]{color:#fff;background:rgba(61,90,254,.3)}
+.sel-list::-webkit-scrollbar{width:8px}
+.sel-list::-webkit-scrollbar-thumb{background:rgba(127,140,180,.35);border-radius:8px}
+.phone-row .sel{min-width:148px}
+.phone-row .sel-list{min-width:230px;right:auto}
+
 .form .btn{justify-content:center;margin-top:4px}
 .form-note{font-size:.8rem;color:var(--ink-4);margin-top:4px}
 
@@ -1381,10 +1420,6 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
               </select></div>
           </div>
           <div class="frow">
-            <div class="field"><label for="c-role">Role you are interested in</label>
-              <input id="c-role" name="role" type="text" required
-                     placeholder="e.g. Video editor, full-time">
-              <span class="err" data-for="role"></span></div>
             <div class="field"><label for="c-exp">Experience</label>
               <select id="c-exp" name="experience">
                 <option value="Student / Intern">Student / Intern</option>
@@ -1393,8 +1428,6 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
                 <option value="3-5 years">3&ndash;5 years</option>
                 <option value="5+ years">5+ years</option>
               </select></div>
-          </div>
-          <div class="frow">
             <div class="field"><label for="c-type">Looking for</label>
               <select id="c-type" name="worktype">
                 <option value="Full-time">Full-time</option>
@@ -1402,10 +1435,10 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
                 <option value="Freelance / Project">Freelance / Project</option>
                 <option value="Internship">Internship</option>
               </select></div>
-            <div class="field"><label for="c-folio">Portfolio or LinkedIn</label>
-              <input id="c-folio" name="portfolio" type="text" inputmode="url"
-                     placeholder="Link to your work (optional)"></div>
           </div>
+          <div class="field"><label for="c-folio">Portfolio or LinkedIn</label>
+            <input id="c-folio" name="portfolio" type="text" inputmode="url"
+                   placeholder="Link to your work (optional)"></div>
           <div class="field"><label for="c-msg">Anything else</label>
             <textarea id="c-msg" name="message" placeholder="Tell us briefly about yourself and what you want to work on"></textarea></div>
           <button class="btn btn-primary" type="submit">Send details <svg class="arr" width="16" height="16"><use href="#arr"/></svg></button>
@@ -1435,28 +1468,86 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
   </div>
 </section>
 
-<!-- ======================= BLOG INDEX ======================= -->
+<!-- ======================= BLOG: PICK A SIDE ======================= -->
 <section class="page" id="p-blog" data-page="/blog">
   <div class="phero wrap">
+    <a class="crumb" href="/" data-link><svg><use href="#arr-l"/></svg> Back to home</a>
+    <span class="eyebrow"><span class="dot"></span> Writing</span>
+    <h1>The <em>Blog.</em></h1>
+    <p class="lead">Notes from the work on both sides of the studio. Pick the one you came for.</p>
+  </div>
+  <div class="sec-tight wrap" style="padding-top:0">
+    <div class="doors">
+      <a class="door glass spot rv" href="/blog/creative/" data-link>
+        <div>
+          <div class="door-top"><div class="door-ico"><svg width="25" height="25"><use href="#film"/></svg></div><span class="door-num">01 / CREATIVE</span></div>
+          <h3>Creative</h3>
+          <p>Video, motion, graphics — how the work gets made and what makes it land.</p>
+          <div class="door-tags"><span class="tag">Video Editing</span><span class="tag">Motion Design</span><span class="tag">Short Form</span><span class="tag">Graphics</span></div>
+        </div>
+        <div class="door-go"><span>Read creative writing</span><span class="go-circle"><svg width="17" height="17"><use href="#arr"/></svg></span></div>
+      </a>
+      <a class="door glass spot rv" href="/blog/it/" data-link>
+        <div>
+          <div class="door-top"><div class="door-ico"><svg width="25" height="25"><use href="#code"/></svg></div><span class="door-num">02 / IT</span></div>
+          <h3>IT</h3>
+          <p>Websites, software, AI and automation — what to build, what to buy, what to skip.</p>
+          <div class="door-tags"><span class="tag">Web Development</span><span class="tag">AI &amp; Automation</span><span class="tag">SEO</span><span class="tag">Data</span></div>
+        </div>
+        <div class="door-go"><span>Read IT writing</span><span class="go-circle"><svg width="17" height="17"><use href="#arr"/></svg></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= BLOG: CREATIVE ======================= -->
+<section class="page" id="p-blog-creative" data-page="/blog/creative">
+  <div class="phero wrap">
+    <a class="crumb" href="/blog/" data-link><svg><use href="#arr-l"/></svg> All writing</a>
     <div class="phero-row">
       <div>
-        <span class="eyebrow"><span class="dot"></span> Writing</span>
-        <h1>The <em>Blog</em></h1>
-        <p class="lead">Notes on video, design, web and automation — written from the work, not from a keyword list.</p>
+        <span class="eyebrow"><span class="dot"></span> 01 / Creative writing</span>
+        <h1>Creative</h1>
+        <p class="lead">Video editing, motion design, graphics and the thinking behind them.</p>
       </div>
       <a class="btn btn-primary" href="/contact/" data-link>Start a project <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
     </div>
   </div>
   <div class="sec-tight wrap" style="padding-top:clamp(14px,2vw,26px)">
-    <div class="blog-filters rv" id="blog-filters"></div>
-    <div class="work" id="blog-list"></div>
-    <p class="blog-empty muted" id="blog-empty" hidden>Nothing published yet. New writing lands here.</p>
+    <div class="work" id="blog-list-creative"></div>
   </div>
   <div class="sec-tight wrap">
     <div class="cta glass spot rv">
-      <h2>Rather talk than read?</h2>
-      <p class="lead">Tell us what you are working on and we will reply within one working day.</p>
-      <div class="btns"><a class="btn btn-primary" href="/contact/" data-link>Start a project <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a></div>
+      <h2>Need this done rather than read about?</h2>
+      <p class="lead">Send us the footage and the deadline.</p>
+      <div class="btns"><a class="btn btn-primary" href="/contact/" data-link>Start a project <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
+      <a class="btn btn-ghost" href="/blog/it/" data-link>Read the IT side</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= BLOG: IT ======================= -->
+<section class="page" id="p-blog-it" data-page="/blog/it">
+  <div class="phero wrap">
+    <a class="crumb" href="/blog/" data-link><svg><use href="#arr-l"/></svg> All writing</a>
+    <div class="phero-row">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> 02 / IT writing</span>
+        <h1>IT</h1>
+        <p class="lead">Websites, software, AI, automation and the growth work around them.</p>
+      </div>
+      <a class="btn btn-primary" href="/contact/" data-link>Scope a build <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
+    </div>
+  </div>
+  <div class="sec-tight wrap" style="padding-top:clamp(14px,2vw,26px)">
+    <div class="work" id="blog-list-it"></div>
+  </div>
+  <div class="sec-tight wrap">
+    <div class="cta glass spot rv">
+      <h2>Want it built rather than explained?</h2>
+      <p class="lead">Describe it in a paragraph and you'll get a scope back.</p>
+      <div class="btns"><a class="btn btn-primary" href="/contact/" data-link>Scope a project <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a>
+      <a class="btn btn-ghost" href="/blog/creative/" data-link>Read the creative side</a></div>
     </div>
   </div>
 </section>
@@ -1880,32 +1971,18 @@ function postCard(p, i){
     '<svg width="16" height="16" style="color:var(--accent-2)"><use href="#arr"/></svg></div></div></a>';
 }
 
-var blogFilter = 'All';
-function paintBlog(){
-  var list = document.getElementById('blog-list');
-  if(!list) return;
-  var shown = POSTS.filter(function(p){ return blogFilter === 'All' || p.category === blogFilter });
-  list.innerHTML = shown.map(postCard).join('');
-  var empty = document.getElementById('blog-empty');
-  if(empty) empty.hidden = shown.length > 0;
+/* POST_BODIES holds the rendered articles for THIS page's category, written in
+   by the build. A listing page carries its own articles, so opening one needs
+   no second request and works even where a host serves nothing but this page. */
+var POST_BODIES = {};
 
-  var bar = document.getElementById('blog-filters');
-  if(bar && !bar.getAttribute('data-built')){
-    var cats = ['All'];
-    POSTS.forEach(function(p){ if(cats.indexOf(p.category) < 0) cats.push(p.category) });
-    if(cats.length > 2){
-      bar.innerHTML = cats.map(function(c){
-        return '<button type="button" data-cat="'+esc(c)+'" aria-pressed="'+(c===blogFilter)+'">'+esc(c)+'</button>';
-      }).join('');
-      bar.addEventListener('click', function(e){
-        var b = e.target.closest('button[data-cat]'); if(!b) return;
-        blogFilter = b.getAttribute('data-cat');
-        paintBlog();
-        observeReveals();
-      });
-    }
-    bar.setAttribute('data-built','1');
-  }
+function paintBlog(){
+  [['creative','Creative'],['it','IT']].forEach(function(pair){
+    var el = document.getElementById('blog-list-'+pair[0]);
+    if(!el) return;
+    el.innerHTML = POSTS.filter(function(p){ return p.category === pair[1] })
+                        .map(postCard).join('');
+  });
 }
 paintBlog();
 
@@ -1934,6 +2011,8 @@ function showPost(slug){
   if(shell.getAttribute('data-slug') === slug){ paintRelated(slug); return; }
 
   var p = POST_BY_SLUG[slug];
+  var body = document.getElementById('post-body');
+
   /* fill the header straight away from the listing data, so the page is
      never blank while the body is on its way */
   var set = function(id, txt){ var el = document.getElementById(id); if(el) el.textContent = txt };
@@ -1946,13 +2025,22 @@ function showPost(slug){
     if(meta) meta.innerHTML = '<span>'+esc(postDate(p.date))+'</span>'+
       (p.read ? '<span class="sep">/</span><span>'+p.read+' min read</span>' : '');
   }
-  var body = document.getElementById('post-body');
   if(body) body.innerHTML = '';
   paintRelated(slug);
 
-  /* the directory URL is what the host serves and what we link to; the explicit
-     index.html is the same file by its real name, and is the one that answers
-     where a host does not resolve a directory to its index */
+  /* this page carries its category's articles, so the common path — reading a
+     listing and opening something from it — needs no request at all */
+  if(POST_BODIES[slug]){
+    if(body) body.innerHTML = POST_BODIES[slug];
+    shell.setAttribute('data-slug', slug);
+    observeReveals();
+    if(typeof splitHeadings === 'function') splitHeadings();
+    return;
+  }
+
+  /* arriving from elsewhere on the site: fetch the article's own page. The
+     directory URL is what we link to; the explicit index.html is the same file
+     by its real name, for a host that does not resolve a directory to its index */
   fetch('/blog/'+slug+'/', {credentials:'same-origin'})
     .then(function(r){ return r.ok ? r : fetch('/blog/'+slug+'/index.html', {credentials:'same-origin'}) })
     .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text() })
@@ -2200,6 +2288,141 @@ lb.addEventListener('touchend',function(e){
 /* ============================================================
    BRIEF FORM  ->  pre-composed email
    ============================================================ */
+/* ---- dropdown -------------------------------------------------------------
+   Draws a styled listbox over a real <select>, which stays in the form and
+   keeps every value. With JavaScript off the native select is simply used.
+   --------------------------------------------------------------------------- */
+function enhanceSelect(sel){
+  if(sel.dataset.enhanced) return;
+  sel.dataset.enhanced = '1';
+
+  var wrap = document.createElement('div');
+  wrap.className = 'sel';
+  sel.parentNode.insertBefore(wrap, sel);
+  wrap.appendChild(sel);
+
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'sel-btn';
+  btn.setAttribute('aria-haspopup','listbox');
+  btn.setAttribute('aria-expanded','false');
+  if(sel.id) btn.id = sel.id + '-btn';
+  var lbl = sel.closest('.field') && sel.closest('.field').querySelector('label');
+  if(lbl && lbl.id === '' && sel.id) lbl.id = sel.id + '-label';
+  if(lbl && lbl.id) btn.setAttribute('aria-labelledby', lbl.id + ' ' + btn.id);
+  else if(sel.getAttribute('aria-label')) btn.setAttribute('aria-label', sel.getAttribute('aria-label'));
+  var txt = document.createElement('span');
+  btn.appendChild(txt);
+  btn.insertAdjacentHTML('beforeend',
+    '<svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 1l5 5 5-5"/></svg>');
+  wrap.appendChild(btn);
+
+  var list = document.createElement('div');
+  list.className = 'sel-list';
+  list.setAttribute('role','listbox');
+  var opts = [].slice.call(sel.options);
+  list.innerHTML = opts.map(function(o,i){
+    return '<div role="option" data-i="'+i+'" aria-selected="'+(i===sel.selectedIndex)+'">'+
+           esc(o.textContent)+'</div>';
+  }).join('');
+  wrap.appendChild(list);
+  var items = [].slice.call(list.children);
+
+  function paint(){
+    txt.textContent = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].textContent : '';
+    items.forEach(function(it,i){ it.setAttribute('aria-selected', i === sel.selectedIndex) });
+  }
+  paint();
+
+  var here = sel.selectedIndex;
+  function mark(i){
+    here = Math.max(0, Math.min(items.length-1, i));
+    items.forEach(function(it,n){ it.classList.toggle('here', n === here) });
+    if(items[here]) items[here].scrollIntoView({block:'nearest'});
+  }
+  function open(){
+    if(wrap.classList.contains('open')) return;
+    closeAllSelects();
+    wrap.classList.add('open');
+    btn.setAttribute('aria-expanded','true');
+    mark(sel.selectedIndex);
+  }
+  function close(focus){
+    if(!wrap.classList.contains('open')) return;
+    wrap.classList.remove('open');
+    btn.setAttribute('aria-expanded','false');
+    items.forEach(function(it){ it.classList.remove('here') });
+    if(focus) btn.focus();
+  }
+  function choose(i){
+    if(sel.selectedIndex !== i){
+      sel.selectedIndex = i;
+      sel.dispatchEvent(new Event('change', {bubbles:true}));
+      sel.dispatchEvent(new Event('input', {bubbles:true}));
+    }
+    paint();
+    close(true);
+  }
+  wrap._closeSelect = close;
+  sel.addEventListener('change', paint);          /* reset() and code changes */
+  sel.form && sel.form.addEventListener('reset', function(){ setTimeout(paint, 0) });
+
+  btn.addEventListener('click', function(){
+    wrap.classList.contains('open') ? close(false) : open();
+  });
+  list.addEventListener('click', function(e){
+    var it = e.target.closest('[role=option]');
+    if(it) choose(+it.getAttribute('data-i'));
+  });
+  list.addEventListener('mousemove', function(e){
+    var it = e.target.closest('[role=option]');
+    if(it) mark(+it.getAttribute('data-i'));
+  });
+
+  var typed = '', typedAt = 0;
+  btn.addEventListener('keydown', function(e){
+    var k = e.key, isOpen = wrap.classList.contains('open');
+    if(k === 'ArrowDown' || k === 'ArrowUp'){
+      e.preventDefault();
+      if(!isOpen) return open();
+      mark(here + (k === 'ArrowDown' ? 1 : -1));
+    } else if(k === 'Home' || k === 'End'){
+      if(!isOpen) return;
+      e.preventDefault(); mark(k === 'Home' ? 0 : items.length-1);
+    } else if(k === 'Enter' || k === ' '){
+      e.preventDefault();
+      isOpen ? choose(here) : open();
+    } else if(k === 'Escape'){
+      if(isOpen){ e.preventDefault(); close(true); }
+    } else if(k === 'Tab'){
+      close(false);
+    } else if(k.length === 1){
+      /* type-ahead, as a native select does */
+      var now = Date.now();
+      typed = (now - typedAt < 900 ? typed : '') + k.toLowerCase();
+      typedAt = now;
+      for(var i=0;i<opts.length;i++){
+        if(opts[i].textContent.toLowerCase().indexOf(typed) === 0){
+          isOpen ? mark(i) : choose(i);
+          break;
+        }
+      }
+    }
+  });
+}
+
+function closeAllSelects(){
+  $$('.sel.open').forEach(function(w){ if(w._closeSelect) w._closeSelect(false) });
+}
+document.addEventListener('click', function(e){
+  if(!e.target.closest('.sel')) closeAllSelects();
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') closeAllSelects();
+});
+
+$$('.form select').forEach(enhanceSelect);
+
 /* ---- forms ----------------------------------------------------------------
    The project brief and the careers form behave identically: same validation,
    same phone handling, same success panel, same wipe-on-leave. One factory,
@@ -2367,8 +2590,7 @@ makeForm({
 
 makeForm({
   id:'career', pre:'c', type:'career',
-  fields:['name','email','cc','phone','field','role','experience','worktype','portfolio','message'],
-  require:[['role','Tell us the kind of role you want.']],
+  fields:['name','email','cc','phone','field','experience','worktype','portfolio','message'],
   note:'We keep these on file and reach out when something fits.'
 });
 
@@ -2390,6 +2612,8 @@ var TITLES = {
   "/work/it": "IT Work — Websites and Software Projects | The Progency",
   "/graphics": "Graphics and Thumbnails Portfolio | The Progency",
   "/blog": "Blog — Video, Design, Web and Automation | The Progency",
+  "/blog/creative": "Creative Writing — Video, Motion and Graphics | The Progency",
+  "/blog/it": "IT Writing — Web, AI, Automation and Growth | The Progency",
   "/about": "About The Progency — How We Work",
   "/careers": "Careers — Work With The Progency",
   "/contact": "Start a Project — Contact The Progency"
@@ -2404,6 +2628,8 @@ var DESCS = {
   "/work/it": "Shipped software: websites, web applications and tools, with the stack and the problem each one solves.",
   "/graphics": "Thumbnails, social graphics and brand visuals designed to earn the click without misleading the viewer.",
   "/blog": "Practical writing on video editing, motion design, web development, AI automation and growth — from the people doing the work.",
+  "/blog/creative": "Writing on video editing, motion design, short-form video, thumbnails and brand design systems — from the people cutting the work.",
+  "/blog/it": "Writing on web development, custom software, AI automation, data, SEO and lead generation — what to build, what to buy, what to skip.",
   "/about": "One team covering creative and IT, so nothing falls through the handover gap. How we work, what we use and what we say no to.",
   "/careers": "We are not hiring right now. Leave your details — field, experience and the kind of role you want — and we will get in touch when something suitable opens up.",
   "/contact": "Tell us what you need and we reply within one working day. WhatsApp, email or send a project brief."

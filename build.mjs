@@ -77,6 +77,20 @@ const PAGES = [
     h: 'Blog'
   },
   {
+    path: '/blog/creative',
+    title: 'Creative Writing — Video, Motion and Graphics | The Progency',
+    desc: 'Writing on video editing, motion design, short-form video, thumbnails and brand design systems — from the people cutting the work.',
+    h: 'Creative writing',
+    category: 'Creative'
+  },
+  {
+    path: '/blog/it',
+    title: 'IT Writing — Web, AI, Automation and Growth | The Progency',
+    desc: 'Writing on web development, custom software, AI automation, data, SEO and lead generation — what to build, what to buy, what to skip.',
+    h: 'IT writing',
+    category: 'IT'
+  },
+  {
     path: '/about',
     title: 'About The Progency — How We Work',
     desc: 'One team covering creative and IT, so nothing falls through the handover gap. How we work, what we use and what we say no to.',
@@ -247,6 +261,11 @@ function loadPosts() {
 }
 
 const POSTS = loadPosts();
+for (const p of POSTS) {
+  if (p.slug === 'creative' || p.slug === 'it') {
+    throw new Error(`post slug "${p.slug}" collides with the category page /blog/${p.slug}/`);
+  }
+}
 const LIVE_POSTS = POSTS.filter(p => !p.draft);
 
 /* listing data only — bodies stay on their own pages so every page stays small */
@@ -316,15 +335,18 @@ function schema(page) {
     breadcrumb: { '@type': 'BreadcrumbList', itemListElement: crumbs }
   }];
 
-  if (page.path === '/blog') {
+  if (page.path.indexOf('/blog') === 0 && !page.post) {
+    const listed = page.category
+      ? LIVE_POSTS.filter(p => p.category === page.category)
+      : LIVE_POSTS;
     graph.push({
       '@type': 'Blog',
-      '@id': url('/blog') + '#blog',
-      url: url('/blog'),
-      name: 'The Progency Blog',
+      '@id': url(page.path) + '#blog',
+      url: url(page.path),
+      name: page.category ? 'The Progency Blog — ' + page.category : 'The Progency Blog',
       description: page.desc,
       publisher: { '@id': SITE + '#org' },
-      blogPost: LIVE_POSTS.map(p => ({
+      blogPost: listed.map(p => ({
         '@type': 'BlogPosting',
         '@id': url('/blog/' + p.slug) + '#article',
         headline: p.title,
@@ -438,6 +460,14 @@ for (const page of PAGES) {
     'var SITE_URL = ' + JSON.stringify(SITE) + ';');
   out = out.replace(/var POSTS = \[\];/,
     'var POSTS = ' + JSON.stringify(POST_LIST) + ';');
+  if (page.category) {
+    const bodies = {};
+    for (const p of POSTS) {
+      if (p.category === page.category) bodies[p.slug] = p.html + p.faqHtml;
+    }
+    out = out.replace(/var POST_BODIES = \{\};/,
+      'var POST_BODIES = ' + JSON.stringify(bodies) + ';');
+  }
 
   /* mark this page active in the markup, so the right content is in the HTML
      before JavaScript runs and a crawler without JS still sees it */
@@ -496,7 +526,11 @@ ${p.faqHtml}
 /* a post deleted from src/posts/ must stop being served, or it lingers in
    public/ and stays indexable long after it was removed */
 if (existsSync('public/blog')) {
-  const keep = new Set(POSTS.map(p => p.slug));
+  const keep = new Set([
+    ...POSTS.map(p => p.slug),
+    /* the category pages live under /blog/ too and are not posts */
+    ...PAGES.filter(p => p.path.startsWith('/blog/')).map(p => p.path.slice('/blog/'.length))
+  ]);
   for (const name of readdirSync('public/blog', { withFileTypes: true })) {
     if (name.isDirectory() && !keep.has(name.name)) {
       rmSync(join('public/blog', name.name), { recursive: true, force: true });
@@ -531,6 +565,23 @@ for (const post of POSTS) {
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, out);
   built++;
+}
+
+/* ---- preview copy --------------------------------------------------------
+   A preview host that serves only the entry document — the artifact viewer is
+   one — cannot load an article's own page, so articles would not open there.
+   This copy of the home page carries every article inline, which costs ~140KB
+   and is why the real public/index.html does not do it: the live host serves
+   each category page properly and only needs that category's articles.
+   Not committed, and not deployed; see .gitignore.
+   -------------------------------------------------------------------------- */
+{
+  const all = {};
+  for (const p of POSTS) all[p.slug] = p.html + p.faqHtml;
+  const preview = readFileSync('public/index.html', 'utf8')
+    .replace(/var POST_BODIES = \{\};/, 'var POST_BODIES = ' + JSON.stringify(all) + ';');
+  mkdirSync('preview', { recursive: true });
+  writeFileSync('preview/index.html', preview);
 }
 
 /* ---- 404 ---- */
@@ -595,4 +646,4 @@ ${PAGES.map(p => `- [${p.h}](${url(p.path)}): ${p.desc}`).join('\n')}
 ${LIVE_POSTS.map(p => `- [${p.title}](${url('/blog/' + p.slug)}) — ${p.category}, ${p.date}: ${p.desc}`).join('\n') || '- (none published yet)'}
 `);
 
-console.log(`built ${built} pages (${POSTS.length} posts, ${POSTS.length - LIVE_POSTS.length} draft) + 404, robots.txt, sitemap.xml, llms.txt`);
+console.log(`built ${built} pages + preview/index.html (${POSTS.length} posts, ${POSTS.length - LIVE_POSTS.length} draft) + 404, robots.txt, sitemap.xml, llms.txt`);

@@ -25,6 +25,8 @@ Remote, serving businesses across India.
 - [IT work](https://theprogency.in/work/it/): Shipped software: websites, web applications and tools, with the stack and the problem each one solves.
 - [Graphics gallery](https://theprogency.in/graphics/): Thumbnails, social graphics and brand visuals designed to earn the click without misleading the viewer.
 - [Blog](https://theprogency.in/blog/): Practical writing on video editing, motion design, web development, AI automation and growth — from the people doing the work.
+- [Creative writing](https://theprogency.in/blog/creative/): Writing on video editing, motion design, short-form video, thumbnails and brand design systems — from the people cutting the work.
+- [IT writing](https://theprogency.in/blog/it/): Writing on web development, custom software, AI automation, data, SEO and lead generation — what to build, what to buy, what to skip.
 - [About us](https://theprogency.in/about/): One team covering creative and IT, so nothing falls through the handover gap. How we work, what we use and what we say no to.
 - [Careers](https://theprogency.in/careers/): We are not hiring right now. Leave your details — field, experience and the kind of role you want — and we will get in touch when something suitable opens up.
 - [Start a project](https://theprogency.in/contact/): Tell us what you need and we reply within one working day. WhatsApp, email or send a project brief.
