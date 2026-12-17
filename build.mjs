@@ -13,7 +13,7 @@
    The output is committed, so the host needs no build step.
    --------------------------------------------------------------------------- */
 
-import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 /* The live origin. Canonicals, sitemap and social tags all derive from this. */
@@ -54,7 +54,7 @@ const PAGES = [
   },
   {
     path: '/work/creative',
-    title: 'Creative Work — Video Editing and Motion Design Portfolio | The Progency',
+    title: 'Creative Work — Video and Motion Portfolio | The Progency',
     desc: 'Documentary edits, motion design, logo animation and short-form video. Watch the work rather than read about it.',
     h: 'Creative work'
   },
@@ -71,10 +71,22 @@ const PAGES = [
     h: 'Graphics gallery'
   },
   {
+    path: '/blog',
+    title: 'Blog — Video, Design, Web and Automation | The Progency',
+    desc: 'Practical writing on video editing, motion design, web development, AI automation and growth — from the people doing the work.',
+    h: 'Blog'
+  },
+  {
     path: '/about',
     title: 'About The Progency — How We Work',
     desc: 'One team covering creative and IT, so nothing falls through the handover gap. How we work, what we use and what we say no to.',
     h: 'About us'
+  },
+  {
+    path: '/careers',
+    title: 'Careers — Work With The Progency',
+    desc: 'We are not hiring right now. Leave your details — field, experience and the kind of role you want — and we will get in touch when something suitable opens up.',
+    h: 'Careers'
   },
   {
     path: '/contact',
@@ -88,6 +100,160 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const url = p => SITE + (p === '/' ? '/' : p + '/');
+
+/* ---- posts ----------------------------------------------------------------
+   One markdown file per post in src/posts/, with a frontmatter block.
+   A trailing "## FAQ" section, written as h3 questions each followed by an
+   answer, is lifted out into FAQPage structured data as well as rendered —
+   that is what gets a page quoted by an answer engine rather than just
+   ranked by a search engine.
+   -------------------------------------------------------------------------- */
+
+const POST_DIR = 'src/posts';
+
+function frontmatter(raw) {
+  const m = raw.match(/^---\n([\s\S]*?)\n---\n?/);
+  if (!m) return { data: {}, body: raw };
+  const data = {};
+  for (const line of m[1].split('\n')) {
+    const k = line.match(/^([a-zA-Z_][\w-]*):\s*(.*)$/);
+    if (!k) continue;
+    let v = k[2].trim();
+    if (v === 'true') v = true;
+    else if (v === 'false') v = false;
+    else if (/^\d+$/.test(v)) v = Number(v);
+    else v = v.replace(/^["']|["']$/g, '');
+    data[k[1]] = v;
+  }
+  return { data, body: raw.slice(m[0].length) };
+}
+
+/* a small markdown subset — enough for an article, and no dependency */
+function mdInline(t) {
+  return esc(t)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<em>$2</em>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text, href) =>
+      /^https?:/.test(href)
+        ? `<a href="${href}" target="_blank" rel="noopener">${text}</a>`
+        : `<a href="${href}" data-link>${text}</a>`);
+}
+
+function md(body) {
+  const lines = body.split('\n');
+  const out = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+
+    if (!line.trim()) { i++; continue; }
+
+    if (line.startsWith('```')) {                       /* fenced code */
+      const buf = [];
+      i++;
+      while (i < lines.length && !lines[i].startsWith('```')) buf.push(lines[i++]);
+      i++;
+      out.push('<pre><code>' + esc(buf.join('\n')) + '</code></pre>');
+      continue;
+    }
+
+    const h = line.match(/^(#{2,4})\s+(.*)$/);          /* headings */
+    if (h) {
+      const lvl = h[1].length;
+      out.push(`<h${lvl}>${mdInline(h[2])}</h${lvl}>`);
+      i++;
+      continue;
+    }
+
+    if (/^(---|\*\*\*)\s*$/.test(line)) { out.push('<hr>'); i++; continue; }
+
+    if (/^>\s?/.test(line)) {                           /* blockquote */
+      const buf = [];
+      while (i < lines.length && /^>\s?/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, ''));
+      out.push('<blockquote><p>' + mdInline(buf.join(' ')) + '</p></blockquote>');
+      continue;
+    }
+
+    if (/^\d+\.\s/.test(line) || /^[-*]\s/.test(line)) { /* lists, incl. wrapped items */
+      const ordered = /^\d+\.\s/.test(line);
+      const open = ordered ? /^\d+\.\s+/ : /^[-*]\s+/;
+      const items = [];
+      while (i < lines.length && (open.test(lines[i]) || (items.length && /^\s{2,}\S/.test(lines[i])))) {
+        if (open.test(lines[i])) items.push(lines[i].replace(open, ''));
+        else items[items.length - 1] += ' ' + lines[i].trim();
+        i++;
+      }
+      const tag = ordered ? 'ol' : 'ul';
+      out.push(`<${tag}>` + items.map(t => `<li>${mdInline(t)}</li>`).join('') + `</${tag}>`);
+      continue;
+    }
+
+    const buf = [];                                      /* paragraph */
+    while (i < lines.length && lines[i].trim() &&
+           !/^(#{2,4}\s|>|```|---\s*$|\d+\.\s|[-*]\s)/.test(lines[i])) buf.push(lines[i++]);
+    out.push('<p>' + mdInline(buf.join(' ')) + '</p>');
+  }
+  return out.join('\n');
+}
+
+/* pull the trailing FAQ out of the body so it can also become schema */
+function splitFaq(body) {
+  const at = body.search(/^##\s+(FAQ|Frequently asked questions)\s*$/im);
+  if (at < 0) return { body, faq: [] };
+  const tail = body.slice(at).split('\n').slice(1).join('\n');
+  const faq = [];
+  const parts = tail.split(/^###\s+/m).slice(1);
+  for (const part of parts) {
+    const nl = part.indexOf('\n');
+    const q = (nl < 0 ? part : part.slice(0, nl)).trim();
+    const a = (nl < 0 ? '' : part.slice(nl + 1)).trim();
+    if (q && a) faq.push({ q, a });
+  }
+  return { body: body.slice(0, at), faq };
+}
+
+function loadPosts() {
+  if (!existsSync(POST_DIR)) return [];
+  return readdirSync(POST_DIR)
+    .filter(f => f.endsWith('.md'))
+    .map(file => {
+      const slug = file.replace(/\.md$/, '');
+      const { data, body: raw } = frontmatter(readFileSync(join(POST_DIR, file), 'utf8'));
+      const { body, faq } = splitFaq(raw);
+      const words = raw.split(/\s+/).filter(Boolean).length;
+      return {
+        slug,
+        title: data.title || slug,
+        desc: data.description || '',
+        category: data.category || 'Writing',
+        keyword: data.keyword || '',
+        date: data.date || TODAY,
+        updated: data.updated || data.date || TODAY,
+        read: data.read || Math.max(2, Math.round(words / 220)),
+        img: data.image || '',
+        seotitle: data.seotitle || '',
+        draft: data.draft === true,
+        html: md(body),
+        faq,
+        faqHtml: faq.length
+          ? '<h2>Frequently asked questions</h2>' +
+            faq.map(f => `<h3>${esc(f.q)}</h3>\n${md(f.a)}`).join('\n')
+          : ''
+      };
+    })
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+}
+
+const POSTS = loadPosts();
+const LIVE_POSTS = POSTS.filter(p => !p.draft);
+
+/* listing data only — bodies stay on their own pages so every page stays small */
+const POST_LIST = POSTS.map(p => ({
+  slug: p.slug, title: p.title, desc: p.desc, category: p.category,
+  date: p.date, read: p.read, img: p.img, draft: p.draft
+}));
 
 /* ---- structured data ------------------------------------------------------
    Organization and WebSite go on every page so any single page can be
@@ -132,7 +298,8 @@ function schema(page) {
       crumbs.push({
         '@type': 'ListItem',
         position: i + 2,
-        name: match ? match.h : seg.replace(/-/g, ' '),
+        name: match ? match.h : (page.post && i === parts.length - 1
+          ? page.post.title : seg.replace(/-/g, ' ')),
         item: SITE + acc + '/'
       });
     });
@@ -148,6 +315,58 @@ function schema(page) {
     about: { '@id': SITE + '#org' },
     breadcrumb: { '@type': 'BreadcrumbList', itemListElement: crumbs }
   }];
+
+  if (page.path === '/blog') {
+    graph.push({
+      '@type': 'Blog',
+      '@id': url('/blog') + '#blog',
+      url: url('/blog'),
+      name: 'The Progency Blog',
+      description: page.desc,
+      publisher: { '@id': SITE + '#org' },
+      blogPost: LIVE_POSTS.map(p => ({
+        '@type': 'BlogPosting',
+        '@id': url('/blog/' + p.slug) + '#article',
+        headline: p.title,
+        url: url('/blog/' + p.slug),
+        datePublished: p.date,
+        description: p.desc
+      }))
+    });
+  }
+
+  if (page.post) {
+    const p = page.post;
+    graph.push({
+      '@type': 'BlogPosting',
+      '@id': url(page.path) + '#article',
+      headline: p.title,
+      name: p.title,
+      description: p.desc,
+      url: url(page.path),
+      datePublished: p.date,
+      dateModified: p.updated,
+      wordCount: p.html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length,
+      articleSection: p.category,
+      inLanguage: 'en-IN',
+      author: { '@id': SITE + '#org' },
+      publisher: { '@id': SITE + '#org' },
+      isPartOf: { '@id': url('/blog') + '#blog' },
+      mainEntityOfPage: { '@id': url(page.path) + '#page' },
+      ...(p.keyword ? { keywords: p.keyword } : {})
+    });
+    if (p.faq.length) {
+      graph.push({
+        '@type': 'FAQPage',
+        '@id': url(page.path) + '#faq',
+        mainEntity: p.faq.map(f => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/[*`[\]]|\(.*?\)/g, '').trim() }
+        }))
+      });
+    }
+  }
 
   if (page.path.startsWith('/services')) {
     graph.push({
@@ -165,11 +384,18 @@ function schema(page) {
 
 function head(page) {
   const u = url(page.path);
+  const p = page.post;
   return [
     `<title>${esc(page.title)}</title>`,
     `<meta name="description" content="${esc(page.desc)}">`,
+    p && p.draft ? `<meta name="robots" content="noindex,nofollow">` : '',
     `<link rel="canonical" href="${u}">`,
-    `<meta property="og:type" content="website">`,
+    ...(p ? [
+      `<meta property="article:published_time" content="${p.date}">`,
+      `<meta property="article:modified_time" content="${p.updated}">`,
+      `<meta property="article:section" content="${esc(p.category)}">`
+    ] : []),
+    `<meta property="og:type" content="${p ? 'article' : 'website'}">`,
     `<meta property="og:site_name" content="${esc(NAME)}">`,
     `<meta property="og:title" content="${esc(page.title)}">`,
     `<meta property="og:description" content="${esc(page.desc)}">`,
@@ -179,7 +405,7 @@ function head(page) {
     `<meta name="twitter:title" content="${esc(page.title)}">`,
     `<meta name="twitter:description" content="${esc(page.desc)}">`,
     `<script type="application/ld+json">${schema(page)}</script>`
-  ].join('\n');
+  ].filter(Boolean).join('\n');
 }
 
 /* --------------------------------------------------------------------------- */
@@ -210,6 +436,8 @@ for (const page of PAGES) {
     'var TITLES = ' + JSON.stringify(Object.fromEntries(PAGES.map(p => [p.path, p.title])), null, 2) + ';\n' +
     'var DESCS = ' + JSON.stringify(Object.fromEntries(PAGES.map(p => [p.path, p.desc])), null, 2) + ';\n' +
     'var SITE_URL = ' + JSON.stringify(SITE) + ';');
+  out = out.replace(/var POSTS = \[\];/,
+    'var POSTS = ' + JSON.stringify(POST_LIST) + ';');
 
   /* mark this page active in the markup, so the right content is in the HTML
      before JavaScript runs and a crawler without JS still sees it */
@@ -220,6 +448,74 @@ for (const page of PAGES) {
   );
 
   const file = page.path === '/' ? 'public/index.html' : join('public', page.path, 'index.html');
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, out);
+  built++;
+}
+
+/* ---- one page per post ----------------------------------------------------
+   Each is a complete document: the article is in the HTML, so it is readable
+   without JavaScript and quotable by a crawler. Client-side navigation fetches
+   this same file and lifts #post-shell out of it.
+   -------------------------------------------------------------------------- */
+const shellRe = /<!--POST_SHELL_START-->[\s\S]*?<!--POST_SHELL_END-->/;
+
+function shell(p) {
+  const when = new Date(p.date + 'T00:00:00')
+    .toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  return `<!--POST_SHELL_START-->
+    <div class="phero wrap">
+      <a class="crumb" href="/blog/" data-link><svg><use href="#arr-l"/></svg> All writing</a>
+      <div class="post-head">
+        <span class="eyebrow" id="post-cat"><span class="dot"></span> ${esc(p.category)}</span>
+        <h1 id="post-title">${esc(p.title)}</h1>
+        <p class="lead" id="post-desc">${esc(p.desc)}</p>
+        <div class="post-meta" id="post-meta"><span>${esc(when)}</span><span class="sep">/</span><span>${p.read} min read</span></div>
+      </div>
+    </div>
+    <div class="sec-tight wrap" style="padding-top:clamp(10px,1.6vw,20px)">
+      <article class="prose rv" id="post-body">
+${p.html}
+${p.faqHtml}
+      </article>
+    </div>
+    <div class="sec-tight wrap">
+      <div class="cta glass spot rv">
+        <h2>Want this done for you?</h2>
+        <p class="lead">We build the things we write about. Send over what you need.</p>
+        <div class="btns"><a class="btn btn-primary" href="/contact/" data-link>Start a project <svg class="arr" width="16" height="16"><use href="#arr"/></svg></a></div>
+      </div>
+    </div>
+    <div class="sec-tight wrap" id="post-more-wrap" hidden>
+      <div class="sec-head rv"><div class="t"><span class="eyebrow">More</span><h2>Keep <em>reading</em></h2></div></div>
+      <div class="work" id="post-more"></div>
+    </div>
+    <!--POST_SHELL_END-->`;
+}
+
+for (const post of POSTS) {
+  const page = {
+    path: '/blog/' + post.slug,
+    /* search results cut the title around 60 characters, so the brand suffix
+       is only worth the space on a title short enough to carry it */
+    title: post.seotitle || (post.title.length <= 48 ? post.title + ' | ' + NAME : post.title),
+    desc: post.desc,
+    h: post.title,
+    post
+  };
+  let out = src;
+  out = out.replace(/<title>[\s\S]*?<\/title>\s*<meta name="description"[^>]*>/, head(page));
+  out = out.replace(/var TITLES = \{[\s\S]*?\n\};/,
+    'var TITLES = ' + JSON.stringify(Object.fromEntries(PAGES.map(p => [p.path, p.title])), null, 2) + ';\n' +
+    'var DESCS = ' + JSON.stringify(Object.fromEntries(PAGES.map(p => [p.path, p.desc])), null, 2) + ';\n' +
+    'var SITE_URL = ' + JSON.stringify(SITE) + ';');
+  out = out.replace(/var POSTS = \[\];/, 'var POSTS = ' + JSON.stringify(POST_LIST) + ';');
+  out = out.replace(/<section class="page active"/g, '<section class="page"');
+  out = out.replace('<section class="page" id="p-post"', '<section class="page active" id="p-post"');
+  out = out.replace('<div id="post-shell">', `<div id="post-shell" data-slug="${post.slug}">`);
+  out = out.replace(shellRe, shell(post));
+
+  const file = join('public', 'blog', post.slug, 'index.html');
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, out);
   built++;
@@ -239,11 +535,22 @@ Sitemap: ${SITE}/sitemap.xml
 `);
 
 /* ---- sitemap.xml ---- */
-const urls = PAGES.map(p => `  <url>
-    <loc>${url(p.path)}</loc>
-    <lastmod>${TODAY}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>${p.path === '/' ? '1.0' : p.path.split('/').length > 2 ? '0.6' : '0.8'}</priority>
+const entries = [
+  ...PAGES.map(p => ({
+    loc: url(p.path),
+    mod: TODAY,
+    freq: p.path === '/blog' ? 'weekly' : 'monthly',
+    pri: p.path === '/' ? '1.0' : p.path.split('/').length > 2 ? '0.6' : '0.8'
+  })),
+  ...LIVE_POSTS.map(p => ({
+    loc: url('/blog/' + p.slug), mod: p.updated, freq: 'yearly', pri: '0.7'
+  }))
+];
+const urls = entries.map(e => `  <url>
+    <loc>${e.loc}</loc>
+    <lastmod>${e.mod}</lastmod>
+    <changefreq>${e.freq}</changefreq>
+    <priority>${e.pri}</priority>
   </url>`).join('\n');
 writeFileSync('public/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -271,6 +578,9 @@ Remote, serving businesses across India.
 
 ## Pages
 ${PAGES.map(p => `- [${p.h}](${url(p.path)}): ${p.desc}`).join('\n')}
+
+## Articles
+${LIVE_POSTS.map(p => `- [${p.title}](${url('/blog/' + p.slug)}) — ${p.category}, ${p.date}: ${p.desc}`).join('\n') || '- (none published yet)'}
 `);
 
-console.log(`built ${built} pages + 404, robots.txt, sitemap.xml, llms.txt`);
+console.log(`built ${built} pages (${POSTS.length} posts, ${POSTS.length - LIVE_POSTS.length} draft) + 404, robots.txt, sitemap.xml, llms.txt`);

@@ -51,7 +51,7 @@ public/                    GENERATED — do not edit by hand
   404.html  robots.txt  sitemap.xml  llms.txt
   assets/                  images (not generated)
 wrangler.jsonc             Cloudflare Workers config
-progency-form-backend.gs   Google Apps Script for the project-brief form
+progency-form-backend.gs   Google Apps Script behind both website forms
 ```
 
 Edit `src/app.html`, then run `node build.mjs`. Everything in `public/` is
@@ -119,6 +119,45 @@ Google Sheet and sends a Discord notification and an email.
 
 Keep real webhook URLs and keys out of this repo — they belong in the
 Apps Script project only. The placeholders here are intentional.
+
+## The blog
+
+Posts are markdown files in `src/posts/`, one per article. `build.mjs` turns
+each into a real page at `/blog/<filename>/`.
+
+Frontmatter:
+
+```yaml
+---
+title: The headline, also the h1
+description: The meta description. Aim for 120-160 characters.
+date: 2026-12-15          # controls ordering, newest first
+category: Creative        # or IT. Becomes the filter on /blog/
+keyword: target keyword   # optional, goes into structured data
+seotitle: shorter title   # optional, used for <title> only
+read: 7                   # optional, minutes; estimated if omitted
+draft: true               # optional, noindex and kept out of the sitemap
+---
+```
+
+Write the body in markdown. A closing `## FAQ` section, with each question as an
+`###` heading, is rendered *and* emitted as `FAQPage` structured data — which is
+what makes a page eligible to be quoted in an answer box rather than merely
+ranked.
+
+Open each article with a direct answer to the question in its title. That one
+habit does more for answer engines and AI assistants than any markup.
+
+## Forms
+
+Two forms — the project brief on `/contact/` and the careers form on
+`/careers/` — post to the same Google Apps Script web app, which routes on a
+`type` field to its own spreadsheet and its own Discord channel.
+
+The script is in `progency-form-backend.gs`. **It contains no credentials and
+must not.** Sheet ids and Discord webhook URLs live in Script Properties, set
+in the Apps Script editor. A webhook URL is a password: anyone holding it can
+post into that channel.
 
 ## Unverified figures
 
