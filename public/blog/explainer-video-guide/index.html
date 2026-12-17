@@ -1949,7 +1949,11 @@ function showPost(slug){
   if(body) body.innerHTML = '';
   paintRelated(slug);
 
+  /* the directory URL is what the host serves and what we link to; the explicit
+     index.html is the same file by its real name, and is the one that answers
+     where a host does not resolve a directory to its index */
   fetch('/blog/'+slug+'/', {credentials:'same-origin'})
+    .then(function(r){ return r.ok ? r : fetch('/blog/'+slug+'/index.html', {credentials:'same-origin'}) })
     .then(function(r){ if(!r.ok) throw new Error(r.status); return r.text() })
     .then(function(html){
       /* only accept it if we are still on this post */

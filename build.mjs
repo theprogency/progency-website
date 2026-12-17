@@ -493,6 +493,18 @@ ${p.faqHtml}
     <!--POST_SHELL_END-->`;
 }
 
+/* a post deleted from src/posts/ must stop being served, or it lingers in
+   public/ and stays indexable long after it was removed */
+if (existsSync('public/blog')) {
+  const keep = new Set(POSTS.map(p => p.slug));
+  for (const name of readdirSync('public/blog', { withFileTypes: true })) {
+    if (name.isDirectory() && !keep.has(name.name)) {
+      rmSync(join('public/blog', name.name), { recursive: true, force: true });
+      console.log('removed stale post: ' + name.name);
+    }
+  }
+}
+
 for (const post of POSTS) {
   const page = {
     path: '/blog/' + post.slug,
