@@ -311,9 +311,9 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
 .glass.lit-aura > .aura{animation-play-state:running}
 @media (prefers-reduced-motion:reduce){ .glass > .aura{animation:none} }
 
-.phone-row{display:grid;grid-template-columns:118px 1fr;gap:10px}
+.phone-row{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:start}
 .phone-row select{min-width:0}
-@media (max-width:420px){ .phone-row{grid-template-columns:100px 1fr} }
+@media (max-width:420px){ .phone-row{grid-template-columns:84px 1fr;gap:8px} }
 
 .field .err{display:none;margin-top:6px;font-size:.78rem;color:#FF8A9B;letter-spacing:.01em}
 .field.bad .err{display:block}
@@ -847,8 +847,10 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
 .sel-list [role=option][aria-selected=true]{color:#fff;background:rgba(61,90,254,.3)}
 .sel-list::-webkit-scrollbar{width:8px}
 .sel-list::-webkit-scrollbar-thumb{background:rgba(127,140,180,.35);border-radius:8px}
-.phone-row .sel{min-width:148px}
-.phone-row .sel-list{min-width:230px;right:auto}
+.phone-row .sel{min-width:0}
+.phone-row .sel-btn{padding-left:13px;padding-right:11px}
+.phone-row .sel-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phone-row .sel-list{min-width:236px;right:auto}
 
 .form .btn{justify-content:center;margin-top:4px}
 .form-note{font-size:.8rem;color:var(--ink-4);margin-top:4px}
@@ -1397,7 +1399,7 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
           <div class="frow">
             <div class="field"><label for="c-phone">Contact number</label>
               <div class="phone-row">
-                <select id="c-cc" name="cc" aria-label="Country code"><option value="+91" selected>+91 India</option><option value="+971">+971 UAE</option><option value="+966">+966 Saudi Arabia</option><option value="+974">+974 Qatar</option><option value="+968">+968 Oman</option><option value="+965">+965 Kuwait</option><option value="+973">+973 Bahrain</option><option value="+1">+1 USA / Canada</option><option value="+44">+44 UK</option><option value="+61">+61 Australia</option><option value="+64">+64 New Zealand</option><option value="+65">+65 Singapore</option><option value="+60">+60 Malaysia</option><option value="+977">+977 Nepal</option><option value="+94">+94 Sri Lanka</option><option value="+880">+880 Bangladesh</option><option value="+49">+49 Germany</option><option value="+33">+33 France</option><option value="+31">+31 Netherlands</option><option value="+41">+41 Switzerland</option><option value="+46">+46 Sweden</option><option value="+353">+353 Ireland</option><option value="+39">+39 Italy</option><option value="+34">+34 Spain</option><option value="+27">+27 South Africa</option><option value="+81">+81 Japan</option><option value="+86">+86 China</option><option value="+55">+55 Brazil</option></select>
+                <select id="c-cc" name="cc" data-short aria-label="Country code"><option value="+91" selected>+91 India</option><option value="+971">+971 UAE</option><option value="+966">+966 Saudi Arabia</option><option value="+974">+974 Qatar</option><option value="+968">+968 Oman</option><option value="+965">+965 Kuwait</option><option value="+973">+973 Bahrain</option><option value="+1">+1 USA / Canada</option><option value="+44">+44 UK</option><option value="+61">+61 Australia</option><option value="+64">+64 New Zealand</option><option value="+65">+65 Singapore</option><option value="+60">+60 Malaysia</option><option value="+977">+977 Nepal</option><option value="+94">+94 Sri Lanka</option><option value="+880">+880 Bangladesh</option><option value="+49">+49 Germany</option><option value="+33">+33 France</option><option value="+31">+31 Netherlands</option><option value="+41">+41 Switzerland</option><option value="+46">+46 Sweden</option><option value="+353">+353 Ireland</option><option value="+39">+39 Italy</option><option value="+34">+34 Spain</option><option value="+27">+27 South Africa</option><option value="+81">+81 Japan</option><option value="+86">+86 China</option><option value="+55">+55 Brazil</option></select>
                 <input id="c-phone" name="phone" type="tel" required inputmode="numeric"
                        autocomplete="tel-national" placeholder="10-digit mobile number">
               </div>
@@ -1694,7 +1696,7 @@ h1 em,h2 em{font-size:1.06em;color:var(--accent-2)}
           <div class="frow">
             <div class="field"><label for="f-phone">Contact number</label>
               <div class="phone-row">
-                <select id="f-cc" name="cc" aria-label="Country code"><option value="+91" selected>+91 India</option><option value="+971">+971 UAE</option><option value="+966">+966 Saudi Arabia</option><option value="+974">+974 Qatar</option><option value="+968">+968 Oman</option><option value="+965">+965 Kuwait</option><option value="+973">+973 Bahrain</option><option value="+1">+1 USA / Canada</option><option value="+44">+44 UK</option><option value="+61">+61 Australia</option><option value="+64">+64 New Zealand</option><option value="+65">+65 Singapore</option><option value="+60">+60 Malaysia</option><option value="+977">+977 Nepal</option><option value="+94">+94 Sri Lanka</option><option value="+880">+880 Bangladesh</option><option value="+49">+49 Germany</option><option value="+33">+33 France</option><option value="+31">+31 Netherlands</option><option value="+41">+41 Switzerland</option><option value="+46">+46 Sweden</option><option value="+353">+353 Ireland</option><option value="+39">+39 Italy</option><option value="+34">+34 Spain</option><option value="+27">+27 South Africa</option><option value="+81">+81 Japan</option><option value="+86">+86 China</option><option value="+55">+55 Brazil</option></select>
+                <select id="f-cc" name="cc" data-short aria-label="Country code"><option value="+91" selected>+91 India</option><option value="+971">+971 UAE</option><option value="+966">+966 Saudi Arabia</option><option value="+974">+974 Qatar</option><option value="+968">+968 Oman</option><option value="+965">+965 Kuwait</option><option value="+973">+973 Bahrain</option><option value="+1">+1 USA / Canada</option><option value="+44">+44 UK</option><option value="+61">+61 Australia</option><option value="+64">+64 New Zealand</option><option value="+65">+65 Singapore</option><option value="+60">+60 Malaysia</option><option value="+977">+977 Nepal</option><option value="+94">+94 Sri Lanka</option><option value="+880">+880 Bangladesh</option><option value="+49">+49 Germany</option><option value="+33">+33 France</option><option value="+31">+31 Netherlands</option><option value="+41">+41 Switzerland</option><option value="+46">+46 Sweden</option><option value="+353">+353 Ireland</option><option value="+39">+39 Italy</option><option value="+34">+34 Spain</option><option value="+27">+27 South Africa</option><option value="+81">+81 Japan</option><option value="+86">+86 China</option><option value="+55">+55 Brazil</option></select>
                 <input id="f-phone" name="phone" type="tel" required inputmode="numeric"
                        autocomplete="tel-national" placeholder="10-digit mobile number">
               </div>
@@ -2334,8 +2336,10 @@ function enhanceSelect(sel){
   wrap.appendChild(list);
   var items = [].slice.call(list.children);
 
+  var short = sel.hasAttribute('data-short');   /* button shows the value, list the label */
   function paint(){
-    txt.textContent = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].textContent : '';
+    var o = sel.options[sel.selectedIndex];
+    txt.textContent = o ? (short ? o.value : o.textContent) : '';
     items.forEach(function(it,i){ it.setAttribute('aria-selected', i === sel.selectedIndex) });
   }
   paint();
