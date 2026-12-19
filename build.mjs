@@ -579,7 +579,9 @@ for (const post of POSTS) {
   const all = {};
   for (const p of POSTS) all[p.slug] = p.html + p.faqHtml;
   const preview = readFileSync('public/index.html', 'utf8')
-    .replace(/var POST_BODIES = \{\};/, 'var POST_BODIES = ' + JSON.stringify(all) + ';');
+    .replace(/var POST_BODIES = \{\};/, 'var POST_BODIES = ' + JSON.stringify(all) + ';')
+    // the artifact viewer serves from a sub-path, so root-absolute asset URLs must be relative there
+    .replace(/img:'\/assets\//g, "img:'assets/");
   mkdirSync('preview', { recursive: true });
   writeFileSync('preview/index.html', preview);
 }

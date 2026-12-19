@@ -1814,37 +1814,39 @@ var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxUf-1WuDnIh-88zbbm
    CONTENT
    ============================================================ */
 var VIDEOS = [
-  {g:'edit', yt:'rtFM7FUsNNA', img:'assets/v/dyatlov.jpg', title:'Dyatlov Case', tag:'Vox style',
+  {g:'edit', yt:'LIpBFKgtOg4', img:'https://i.ytimg.com/vi/LIpBFKgtOg4/hqdefault.jpg', title:'Hyper Edit', tag:'Hyper edit',
+   note:'A fast, high-energy hyper edit: rapid cuts, motion and sound working together.'},
+  {g:'edit', yt:'rtFM7FUsNNA', img:'/assets/v/dyatlov.jpg', title:'Dyatlov Case', tag:'Vox style',
    note:'A Vox-style breakdown of the Dyatlov Pass incident — archival treatment, motion maps and tightly paced narration.'},
-  {g:'edit', yt:'eiNg6ikSyIQ', img:'assets/v/yemen.jpg', title:'Yemen Crisis', tag:'Long form',
+  {g:'edit', yt:'eiNg6ikSyIQ', img:'/assets/v/yemen.jpg', title:'Yemen Crisis', tag:'Long form',
    note:'Explainer on Houthi attacks against Red Sea shipping after October 2023, and how the campaign tightened their grip inside Yemen.'},
-  {g:'edit', yt:'F__RVLoM_wk', img:'assets/v/china.jpg', title:'China’s Population Decline', tag:'Long form',
+  {g:'edit', yt:'F__RVLoM_wk', img:'/assets/v/china.jpg', title:'China’s Population Decline', tag:'Long form',
    note:'The causes and the long-term consequences of a shrinking population. Editing and sound design handled end to end.'},
-  {g:'edit', yt:'wfdPeXecqN0', img:'assets/v/military.jpg', title:'Future of Indian Military', tag:'Feature',
+  {g:'edit', yt:'wfdPeXecqN0', img:'/assets/v/military.jpg', title:'Future of Indian Military', tag:'Feature',
    note:'Modern warfare feature cut from archive and interview material, built to hold attention across a long runtime.'},
 
-  {g:'motion', yt:'udo5bqHrBFA', img:'assets/v/freeflow.jpg', title:'The Free Flow Podcast', tag:'Logo animation',
+  {g:'motion', yt:'udo5bqHrBFA', img:'/assets/v/freeflow.jpg', title:'The Free Flow Podcast', tag:'Logo animation',
    note:'Animated logo reveal for the podcast’s title card.'},
-  {g:'motion', yt:'VEBOLuqT9dw', img:'assets/v/tatva.jpg', title:'Tatva', tag:'Logo animation',
+  {g:'motion', yt:'VEBOLuqT9dw', img:'/assets/v/tatva.jpg', title:'Tatva', tag:'Logo animation',
    note:'Animated logo reveal built from the wordmark and its dot.'},
-  {g:'motion', yt:'u6sg8EovWl0', img:'assets/v/ekamkashi.jpg', title:'Ekam Kashi', tag:'Logo animation',
+  {g:'motion', yt:'u6sg8EovWl0', img:'/assets/v/ekamkashi.jpg', title:'Ekam Kashi', tag:'Logo animation',
    note:'Animated logo reveal for Ekam Kashi.'},
-  {g:'motion', yt:'PSrHXJZ-cmQ', img:'assets/v/salt.jpg', title:'Salt', tag:'Logo animation',
+  {g:'motion', yt:'PSrHXJZ-cmQ', img:'/assets/v/salt.jpg', title:'Salt', tag:'Logo animation',
    note:'Animated logo reveal built from the mark’s dot grid.'},
-  {g:'motion', yt:'Ha-5Uv7j-Bc', img:'assets/v/posh.jpg', title:'Posh', tag:'Motion design',
+  {g:'motion', yt:'Ha-5Uv7j-Bc', img:'/assets/v/posh.jpg', title:'Posh', tag:'Motion design',
    note:'Motion design piece — illustrated frames animated into a short sequence.'},
 
-  {g:'short', yt:'NQvUFcM3Lt4', img:'assets/v/ezsnippet.jpg', title:'EZSnippet', tag:'Promo',
+  {g:'short', yt:'NQvUFcM3Lt4', img:'/assets/v/ezsnippet.jpg', title:'EZSnippet', tag:'Promo',
    note:'Vertical promo cut, captions timed to the delivery.'},
-  {g:'short', yt:'8fldOBLwzvM', img:'assets/v/motivational.jpg', title:'Motivational Speech', tag:'Short form',
+  {g:'short', yt:'8fldOBLwzvM', img:'/assets/v/motivational.jpg', title:'Motivational Speech', tag:'Short form',
    note:'Short-form edit built around pacing and a spoken-word track.'}
 ];
 
 var IT_PROJECTS = [
-  {g:'web', label:'Website', title:'FertiSure', client:'Hemant Surgical Industries', img:'assets/fertisure.jpg',
+  {g:'web', label:'Website', title:'FertiSure', client:'Hemant Surgical Industries', img:'/assets/fertisure.jpg',
    link:'https://fertisure.in',
    note:'IVF laboratory platform — catalogue across embryology, andrology and cryopreservation, plus turnkey lab-setup services.'},
-  {g:'web', label:'Website', title:'Alpha Tech Nutrition', client:'Alpha Tech Nutrition', img:'assets/alphatech.jpg',
+  {g:'web', label:'Website', title:'Alpha Tech Nutrition', client:'Alpha Tech Nutrition', img:'/assets/alphatech.jpg',
    link:'https://alphatech-nutrition.in/',
    note:'Brand and catalogue site for a sports-nutrition range — product pages, research blog, distributor locator and WhatsApp ordering.'},
   {g:'ai', label:'AI Agent', title:'Agni', client:'Open source', img:'',
@@ -1856,17 +1858,17 @@ var IT_PROJECTS = [
 ];
 
 var GRAPHICS = [
-  {title:'Clarity',            kind:'Social',      img:'assets/case-study.jpg'},
-  {title:'A Club Businessman', kind:'Thumbnail',   img:'assets/g/businessman.jpg'},
-  {title:'Hallow Face',        kind:'Thumbnail',   img:'assets/g/hallowface.jpg'},
-  {title:'IVO',                kind:'Poster',      img:'assets/g/ivo.jpg'},
-  {title:'A Club Country',     kind:'Thumbnail',   img:'assets/g/clubcountry.jpg'},
-  {title:'The Exorcist',       kind:'Poster',      img:'assets/g/exorcist.jpg'},
-  {title:'ZARA Remake',        kind:'Design',      img:'assets/g/zara.jpg'},
-  {title:'Montage',            kind:'Thumbnail',   img:'assets/g/montage.jpg'},
-  {title:'Fall In Love',       kind:'Poster',      img:'assets/g/fallinlove.jpg'},
-  {title:'Art of Whiffing p2', kind:'Thumbnail',   img:'assets/g/whiffing.jpg'},
-  {title:'YouTuber Banner',    kind:'Channel art', img:'assets/g/banner.jpg'}
+  {title:'Clarity',            kind:'Social',      img:'/assets/case-study.jpg'},
+  {title:'A Club Businessman', kind:'Thumbnail',   img:'/assets/g/businessman.jpg'},
+  {title:'Hallow Face',        kind:'Thumbnail',   img:'/assets/g/hallowface.jpg'},
+  {title:'IVO',                kind:'Poster',      img:'/assets/g/ivo.jpg'},
+  {title:'A Club Country',     kind:'Thumbnail',   img:'/assets/g/clubcountry.jpg'},
+  {title:'The Exorcist',       kind:'Poster',      img:'/assets/g/exorcist.jpg'},
+  {title:'ZARA Remake',        kind:'Design',      img:'/assets/g/zara.jpg'},
+  {title:'Montage',            kind:'Thumbnail',   img:'/assets/g/montage.jpg'},
+  {title:'Fall In Love',       kind:'Poster',      img:'/assets/g/fallinlove.jpg'},
+  {title:'Art of Whiffing p2', kind:'Thumbnail',   img:'/assets/g/whiffing.jpg'},
+  {title:'YouTuber Banner',    kind:'Channel art', img:'/assets/g/banner.jpg'}
 ];
 
 var MARQUEE = ['Video Editing','Motion Design','Web Development','AI Solutions','Short Form','Thumbnails',
