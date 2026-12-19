@@ -580,8 +580,10 @@ for (const post of POSTS) {
   for (const p of POSTS) all[p.slug] = p.html + p.faqHtml;
   const preview = readFileSync('public/index.html', 'utf8')
     .replace(/var POST_BODIES = \{\};/, 'var POST_BODIES = ' + JSON.stringify(all) + ';')
-    // the artifact viewer serves from a sub-path, so root-absolute asset URLs must be relative there
-    .replace(/img:'\/assets\//g, "img:'assets/");
+    // the artifact viewer serves from a sub-path, and client-side navigation changes the document URL,
+    // so asset URLs are anchored to the address the page was first loaded from
+    .replace(/img:'\/assets\//g, "img:PV+'assets/")
+    .replace('<head>', '<head>\n<script>var PV=location.href.split(/[?#]/)[0].replace(/[^\\/]*$/,"");</script>');
   mkdirSync('preview', { recursive: true });
   writeFileSync('preview/index.html', preview);
 }
